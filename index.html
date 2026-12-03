@@ -30,6 +30,10 @@ footer{color:var(--mut);font-size:14px;margin-top:60px}svg text{fill:#aab3c7;fon
 <div class="card"><b>Is the opening price calibrated?</b><div class="mut">Predicted probability vs. how often YES actually won, on the opening price of every window.</div><div id="chartB"></div><div class="legend"><span><i style="background:#8b94a8"></i>standard-deviation volatility</span><span><i style="background:#7cf0c4"></i>robust (MAD) volatility</span></div><div class="mut" id="brier"></div></div></div>
 <p class="note" style="margin-top:14px">Honest limits: the arbitrageur is idealised (it always knows the fair price), fees are off, and 75 days is one volatility regime. The LP loss here is an upper bound on what the 2% fee would offset. The robust-volatility finding was computed on the same 75 days, so treat it as strong evidence, not proof.</p>
 
+<h2>1b. With the 2% fee: what volume does an LP need?</h2>
+<p class="sub">pm-AMM charges 2% on the USDC leg. A rational arbitrageur now trades only when the gap beats the fee, and the fee he pays is LP income. Dynamic pm-AMM, same windows, MAD volatility. Break-even volume is how much non-informed trading, as a multiple of LP capital, pays for the remaining loss. The first and second half of the 75 days give nearly the same answer.</p>
+<div class="card"><table id="feeTbl"></table></div>
+
 <h2>2. Live markets on the real program</h2>
 <p class="sub">A keeper (GitHub Actions, every 30 minutes) opens markets on the deployed pm-AMM program at the model's fair price and resolves them after expiry. Resolution rule: median of the closing price of the minute that ends at expiry, from Coinbase, Kraken and Bitstamp. At least 2 venues must answer and agree within 0.5%, a 5-minute dispute window runs first, and prices within 0.05% of the strike are left unresolved. Anything else pauses resolution and is shown here.</p>
 <div id="markets" class="grid g2"></div>
@@ -50,7 +54,7 @@ footer{color:var(--mut);font-size:14px;margin-top:60px}svg text{fill:#aab3c7;fon
 <div class="card"><b>Resolve</b><p class="mut">After expiry plus the dispute window, the keeper fetches the three venues' candles, applies the rule above, signs <code>resolveMarket</code>, and stores the evidence next to the transaction signature. Open a GitHub issue labelled <code>dispute</code> that mentions the market and resolution pauses.</p></div>
 <div class="card"><b>Verify</b><p class="mut">Each resolved card has a <i>Re-verify</i> button. It fetches the same three candles in your browser and recomputes the median and the outcome. You do not have to trust the keeper.</p></div>
 <div class="card"><b>What this is not</b><p class="mut">The program's resolution key is the creator's, so this is verifiable evidence, not trustless on-chain settlement. It is devnet only. A mainnet version would need an on-chain oracle program and a bond.</p></div></div>
-<footer>Built during the hackathon. Data: <a href="data/backtest.json">backtest.json</a> · <a href="data/onchain.json">onchain.json</a> · <a href="data/markets.json">markets.json</a> · <a id="repo" href="https://github.com/daarrkkyy1261-svg/pm-amm-lens">source</a></footer>
+<footer>Built during the hackathon. Data: <a href="data/backtest.json">backtest.json</a> · <a href="data/onchain.json">onchain.json</a> · <a href="data/fees.json">fees.json</a> · <a href="data/markets.json">markets.json</a> · <a id="repo" href="https://github.com/daarrkkyy1261-svg/pm-amm-lens">source</a></footer>
 </main>
 <script>
 const $=s=>document.querySelector(s),fmt=(v,d=1)=>(v*100).toFixed(d)+'%',J=u=>fetch(u).then(r=>r.json());
@@ -76,6 +80,9 @@ function calib(el,a,b){const W=420,H=300,l=36,S=Math.min(W-l,H-30);const X=p=>l+
  $('#chain').innerHTML=[[oc.total,'markets on the program'],[oc.resolved,'resolved'],[oc.unresolvedPastExpiry,'expired, never resolved'],[(oc.unresolvedPastExpiry/(oc.unresolvedPastExpiry+oc.resolved)*100).toFixed(1)+'%','of finished markets stuck']].map(([a,b])=>`<div class="card"><div class="big">${a}</div><div class="mut">${b}</div></div>`).join('');
  $('#stuck').textContent=oc.unresolvedPastExpiry.toLocaleString()+' ('+(oc.unresolvedPastExpiry/(oc.unresolvedPastExpiry+oc.resolved)*100).toFixed(0)+'%)';
  renderMarkets(mk)})();
+ J('data/fees.json').then(f=>{const rows=f.rows.filter(r=>r.part==='all'&&r.fee==='fee'),nf=f.rows.filter(r=>r.part==='all'&&r.fee==='nofee'),hv=(h,p)=>f.rows.find(r=>r.horizonMin===h&&r.part===p&&r.fee==='fee').breakEvenNoiseVolume;
+  $('#feeTbl').innerHTML='<tr><th>market length</th><th>LP return, no fee</th><th>fee income from arbitrage</th><th>LP return with 2% fee</th><th>break-even noise volume</th><th>1st half / 2nd half</th></tr>'+rows.map(r=>{const n=nf.find(x=>x.horizonMin===r.horizonMin);return `<tr><td>${r.horizonMin/60}h</td><td>${fmt(n.meanReturn,0)}</td><td>+${fmt(r.feeIncome,0)}</td><td><b>${fmt(r.meanReturn,0)}</b></td><td><b>${r.breakEvenNoiseVolume.toFixed(0)}x capital</b></td><td class="mut">${hv(r.horizonMin,'first').toFixed(0)}x / ${hv(r.horizonMin,'second').toFixed(0)}x</td></tr>`}).join('')});
+
 const ex=(t,k)=>`https://explorer.solana.com/${t}?cluster=devnet`;
 function renderMarkets(mk){const now=Date.now()/1e3;$('#markets').innerHTML=(mk.markets||[]).slice().sort((a,b)=>b.endTs-a.endTs).map(m=>{const c=m.creation||{},r=m.resolution;const left=m.endTs-now;
  const t=left>0?`ends in ${left>3600?(left/3600).toFixed(1)+'h':Math.ceil(left/60)+'m'}`:'expired '+new Date(m.endTs*1e3).toISOString().slice(5,16).replace('T',' ')+' UTC';
