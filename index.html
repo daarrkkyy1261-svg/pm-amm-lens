@@ -1,26 +1,62 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Floor: put a floor under your bag with prediction markets</title>
+<title>Floor: put a floor under your crypto in one tap</title>
+<meta name="description" content="Floor builds a put option from real prediction markets on Solana. Pick an amount and a floor price, see the exact cost, tap once.">
 <style>
-:root{--bg:#0b0d12;--card:#141823;--line:#242b3a;--tx:#e8ecf4;--mut:#8b94a8;--ac:#7cf0c4;--ac2:#8ea2ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:var(--ac2)}main{max-width:1060px;margin:0 auto;padding:0 20px 80px}header{padding:48px 0 20px}
-.tag{color:var(--ac);font:600 13px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:10px 0 14px;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--ac)}
-.lede{font-size:18px;color:#c4cbdb;max-width:780px}.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}.g3{grid-template-columns:repeat(3,1fr)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.big{font:700 28px ui-monospace,monospace}.mut{color:var(--mut);font-size:14px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:500}
-button,select{background:#1b2130;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.on{border-color:var(--ac);color:var(--ac)}
-.cta{width:100%;margin:14px 0 10px;background:var(--ac);color:#06130d;font-weight:700;padding:13px;border:0;font-size:17px}.cta:disabled{opacity:.5}
-.legend span{margin-right:14px;font-size:13px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
-.bar{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:5px 0}.bar b{display:block;height:12px;background:var(--ac2);border-radius:3px}.bar em{font-style:normal;color:var(--mut)}
-svg text{fill:#aab3c7;font:11px ui-monospace,monospace}input[type=range]{accent-color:#7cf0c4}
-.note{border-left:3px solid #ffcf6b;padding:6px 14px;color:#d8cfae;background:#1a1810;border-radius:0 8px 8px 0;font-size:14px;margin-top:18px}
-@media(max-width:560px){.g2{grid-template-columns:1fr}.g3{grid-template-columns:1fr}}
+:root{--bg:#090b10;--card:#121722;--card2:#0e121b;--line:#222a3b;--tx:#eef1f8;--mut:#8f98ad;--ac:#6df0bf;--ac2:#8ea2ff;--warn:#ffcf6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 420px at 80% -80px,#14302c 0,transparent 70%),var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ac2)}main{max-width:1120px;margin:0 auto;padding:0 20px 70px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}nav .logo{font-weight:800;font-size:20px;letter-spacing:-.02em}nav .logo i{display:inline-block;width:10px;height:10px;background:var(--ac);border-radius:3px;margin-right:8px;box-shadow:0 0 14px var(--ac)}
+nav .l a{margin-left:18px;color:var(--mut);text-decoration:none;font-size:14px}nav .l a:hover{color:var(--tx)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font:600 12px ui-monospace,monospace;border:1px solid var(--line);color:var(--mut);white-space:nowrap}.card .pill{white-space:normal}
+header{padding:26px 0 26px}h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:0 0 16px;letter-spacing:-.035em;max-width:880px}h1 em{font-style:normal;color:var(--ac)}
+.lede{font-size:19px;color:#c3cadb;max-width:720px;margin:0}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 30px}.how div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#0d111a;font-size:14px;color:#c3cadb}.how b{display:block;color:var(--ac);font:600 12px ui-monospace,monospace;letter-spacing:.06em;margin-bottom:2px}
+.shell{display:grid;grid-template-columns:minmax(360px,460px) 1fr;gap:16px;align-items:start}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px -30px #000}
+.mut{color:var(--mut);font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.step{font-weight:650;margin:18px 0 10px;display:flex;align-items:center;gap:10px}.step:first-child{margin-top:0}.step span{width:22px;height:22px;border-radius:50%;background:#1c2536;color:var(--ac);font:700 12px ui-monospace,monospace;display:inline-flex;align-items:center;justify-content:center}
+.assets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button{font:inherit;color:var(--tx);cursor:pointer}
+.asset,.chip{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;transition:.15s;text-align:left}
+.asset b{display:block;font-size:17px}.asset span{color:var(--mut);font:13px ui-monospace,monospace}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:9px 14px;min-height:44px}.chip small{display:block;color:var(--mut);font-size:12px}
+.asset:hover,.chip:hover{border-color:#3a4863}.on{border-color:var(--ac)!important;background:#0f2a25!important;box-shadow:0 0 0 1px var(--ac) inset}
+.custom{display:flex;align-items:center;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--mut)}.custom input{background:none;border:0;color:var(--tx);font:inherit;width:90px;padding:10px 0;outline:none}
+.quote{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 6px;padding:16px;background:var(--card2);border:1px solid var(--line);border-radius:14px}
+.big{font:700 30px ui-monospace,monospace;letter-spacing:-.02em}.g{color:var(--ac)}
+.plain{font-size:14px;color:#b7bfd2;margin:8px 0 0}
+.warn{font-size:13px;color:var(--warn);background:#1a1810;border-radius:8px;padding:8px 12px;margin:12px 0 0}
+.empty{padding:24px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px;margin:18px 0}
+.cta{width:100%;margin:16px 0 10px;background:linear-gradient(180deg,#7cf5c7,#4fdca8);color:#04140d;font-weight:750;padding:15px;border:0;border-radius:12px;font-size:17px;box-shadow:0 10px 30px -12px #3fe0a8}.cta:hover{filter:brightness(1.06)}.cta:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.wal{font-size:13px;color:#a7b0c4}#log{margin-top:8px;font-size:13px}#log div{padding:2px 0}
+.pb{height:6px;background:#1c2536;border-radius:9px;overflow:hidden;margin:4px 0}.pb b{display:block;height:100%;background:var(--ac);transition:width .3s}
+.legend{margin-top:4px}.legend span{margin-right:16px;font-size:13px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:500}
+.bar{display:grid;grid-template-columns:150px 1fr 38px;gap:10px;align-items:center;font-size:13px;margin:7px 0;color:#b9c1d4}.bar .tr{background:#0d121b;border-radius:4px;height:12px}.bar b{display:block;height:12px;background:var(--ac2);border-radius:4px}.bar em{font-style:normal;color:var(--mut);text-align:right}.bar.here b{background:var(--ac)}
+svg text{fill:#9aa4bb;font:11px ui-monospace,monospace}svg .ax{fill:#6c758b}
+.sec{margin-top:46px}.sec h2{font-size:26px;letter-spacing:-.02em;margin:0 0 10px}.sec p{color:#bcc4d6;max-width:780px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;font-size:15px}
+.note{border-left:3px solid var(--warn);padding:8px 14px;color:#d8cfae;background:#1a1810;border-radius:0 8px 8px 0;font-size:14px;margin-top:22px}
+footer{margin-top:40px;color:var(--mut);font-size:13px}
+.skel{height:260px;border-radius:18px;background:linear-gradient(90deg,#121722,#171e2c,#121722);background-size:200% 100%;animation:sh 1.4s infinite}@keyframes sh{to{background-position:-200% 0}}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.shell>*,.g2>*{min-width:0}nav .pill{display:none}h1{font-size:38px}.lede{font-size:17px}.how{margin:18px 0 20px}.g2{grid-template-columns:1fr}.how{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 36px}nav .l a:not(:last-child){display:none}.card{padding:18px}.big{font-size:26px}}
 </style></head><body><main>
-<header><div class="tag">Perps &amp; Prediction Markets hackathon · Solana devnet</div>
-<h1>Floor.<br><em>Put a floor under your bag in one tap.</em></h1>
-<p class="lede">Options are out of reach for most people holding crypto. Floor builds the same protection from a strip of real prediction markets. Pick how much to protect and the price you cannot stomach falling below. It buys the exact mix of markets that pays you if the price drops, and shows you the cost before you tap.</p>
-<div class="row" style="margin-top:14px" id="assets"></div></header>
-<div id="app"><div class="card">Reading live markets from Solana devnet…</div></div>
-<p class="note">Devnet only, with free test funds from a throwaway browser wallet. Settlement comes from a keeper that uses the median of Coinbase, Kraken and Bitstamp, with a public dispute window. That keeper is a trusted party, and this is a prototype, not advice. How the markets are priced and settled is explained in <a href="research.html">the research behind it</a>. Code: <a href="https://github.com/daarrkkyy1261-svg/pm-amm-lens">GitHub</a>.</p>
+<nav><div class="logo"><i></i>Floor</div><div class="l"><span class="pill">Solana devnet · test money</span><a href="research.html">Research</a><a href="https://github.com/daarrkkyy1261-svg/pm-amm-lens">Code</a></div></nav>
+<header>
+<h1>Put a <em>floor</em> under your crypto in one tap.</h1>
+<p class="lede">Worried about the next 24 hours? Pick how much to protect and the price you cannot stomach falling below. Floor builds the protection from real prediction markets on Solana and shows the exact cost before you tap.</p>
+<div class="how"><div><b>01 · CHOOSE</b>An amount and a floor price.</div><div><b>02 · TAP</b>One button buys the protection. No wallet setup.</div><div><b>03 · GET PAID</b>If the price ends below your floor, claim the difference.</div></div>
+</header>
+<div id="app"><div class="shell"><div class="skel"></div><div class="skel"></div></div></div>
+
+<section class="sec"><h2>How a floor is built</h2>
+<p>A put option pays you when a price falls. A prediction market "will SOL be above $X tomorrow?" pays $1 if it does not. Stack those bets at many prices below your floor, in the right amounts, and the combined payout traces a put option. Floor does the sizing, checks the real cost in each market including fees and price impact, and buys all of them for you. The market-implied chances on this page come from the same live prices.</p></section>
+<section class="sec"><h2>Questions</h2>
+<details><summary>Is this real money?</summary><p>No. This is a devnet prototype. Floor creates a throwaway wallet in your browser and funds it with free test tokens. Nothing here can lose or win real money.</p></details>
+<details><summary>Why does the payout look like stairs?</summary><p>Each market covers one price level. Between levels the payout is a flat step. With nine levels per asset the stairs follow a perfect put option closely. The chart shows both so you can see the gap before you buy.</p></details>
+<details><summary>Who decides if the price ended below my floor?</summary><p>A keeper bot takes the median closing price from Coinbase, Kraken and Bitstamp at expiry, needs at least two to agree within 0.5%, and waits five minutes for disputes. The deployed program lets only the market creator resolve, so this is a trusted step. We say so and publish every settlement.</p></details>
+<details><summary>What is the catch?</summary><p>Basis risk between price levels, a 2% fee on each purchase, thin devnet liquidity (large sizes get scaled down automatically), and a trusted settler. A prototype, not financial advice.</p></details>
+<details><summary>Where does the research come from?</summary><p>35,442 market windows on 75 days of real prices. See <a href="research.html">the research page</a>.</p></details></section>
+<footer>Floor · built for the Solana Perps and Prediction Markets hackathon · devnet only.</footer>
 <script src="app.js"></script></main></body></html>

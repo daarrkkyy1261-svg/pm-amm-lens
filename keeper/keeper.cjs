@@ -108,7 +108,7 @@ async function createMissing(client, state, conn, pub) {
 
 // A ladder is one market per strike on the same asset and expiry. Floor (the app) buys NO tokens across the ladder to replicate a put.
 async function createLadders(client, state, conn, pub) {
-  const MAXL = +(process.env.MAX_LADDERS || 1);
+  const MAXL = +(process.env.MAX_LADDERS || 3);
   let made = 0;
   for (const a of ['SOL', 'BTC', 'ETH']) {
     if (made >= MAXL) break;
