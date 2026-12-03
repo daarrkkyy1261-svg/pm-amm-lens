@@ -1,5 +1,5 @@
 {
- "updated": 1796322896,
+ "updated": 1796323702,
  "markets": [
   {
    "id": 251900136721626,
@@ -83,6 +83,48 @@
     "fairProbability": 0.6879753047275832,
     "openBps": 6880,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma from 7d hourly returns"
+   }
+  },
+  {
+   "id": 181952955844168,
+   "pda": "9YY1Tk7A3ABZePM6wc12iUzpyFj6zGGmrKkEVpavqnfY",
+   "asset": "BTC",
+   "comparator": ">",
+   "strike": 52000,
+   "name": "BTC > $52000 at 12-04 18:48 UTC?",
+   "endTs": 1796410100,
+   "createdAt": 1796323701,
+   "createTx": "51NLEHYwfYqymDnPCrzLnnSRzD8an28MgK1GTJ41u873VxdAUbmLUT5JxigirviaHSeAgX744u1cn6tzU86wMgxy",
+   "status": "open",
+   "creation": {
+    "spot": 51962.62,
+    "hourlyVol": 0.004057544733718123,
+    "horizonHours": 24,
+    "sigmaToExpiry": 0.019877828412252888,
+    "fairProbability": 0.48160917711283396,
+    "openBps": 4816,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 190245992235159,
+   "pda": "HGN2MLQLbsgfDK1WWsRKToh4gG49azunzfyQVWX8MZLD",
+   "asset": "ETH",
+   "comparator": ">",
+   "strike": 1560,
+   "name": "ETH > $1560 at 12-04 18:48 UTC?",
+   "endTs": 1796410101,
+   "createdAt": 1796323702,
+   "createTx": "g7F68fHjBggTkbJdiFqK1q6xnQquQsDVyUDvEDe7zt3mZE7M2bjdTRYD7c23gii7gsqPBtsr6YwjMDG2N6UWa6g",
+   "status": "open",
+   "creation": {
+    "spot": 1578.1,
+    "hourlyVol": 0.004575591231258689,
+    "horizonHours": 24,
+    "sigmaToExpiry": 0.02241572757627362,
+    "fairProbability": 0.6926656929322397,
+    "openBps": 6927,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
    }
   }
  ]
