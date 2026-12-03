@@ -1,5 +1,5 @@
 {
- "updated": 1796326862,
+ "updated": 1796329814,
  "markets": [
   {
    "id": 251900136721626,
@@ -698,6 +698,249 @@
     "sigmaToExpiry": 0.019929158424191254,
     "fairProbability": 0.15013748645531655,
     "openBps": 1501,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 75245570031922,
+   "pda": "9UfKkUGwFsshNJMS9PdxwZ4WJhc1k8itMNXcNsn9DuMd",
+   "asset": "ETH",
+   "comparator": ">",
+   "strike": 1495,
+   "name": "ETH > $1495 at 12-04 21:00 UTC?",
+   "endTs": 1796418000,
+   "createdAt": 1796329801,
+   "createTx": "4Xfcz3kv7cui9j1h6E4mGme2QLYVyoeT16GcdbDTatNpKirLCnBcQfANSEWUakEJ2qpykhSAMpjKgdXyQEAZVpCh",
+   "status": "open",
+   "ladder": {
+    "asset": "ETH",
+    "expiry": 1796418000,
+    "index": 0,
+    "size": 9
+   },
+   "creation": {
+    "spot": 1600.41,
+    "hourlyVol": 0.004616429067158682,
+    "horizonHours": 24.5,
+    "sigmaToExpiry": 0.022850158087782145,
+    "fairProbability": 0.9985125447315346,
+    "openBps": 9900,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 51452711850617,
+   "pda": "9n4HMh2axjB8GVMfUNwbNJShDxqmjRN5CYC2oMWBhxH1",
+   "asset": "ETH",
+   "comparator": ">",
+   "strike": 1510,
+   "name": "ETH > $1510 at 12-04 21:00 UTC?",
+   "endTs": 1796418000,
+   "createdAt": 1796329801,
+   "createTx": "dQ6sh4b3e2iMLxAPgCcZEqmkA2StCfrPLbFSqmFCCnhKJwF2Umi6QxZSNvg38LRCRyd3QsvKgYxKYpApvcv5kVL",
+   "status": "open",
+   "ladder": {
+    "asset": "ETH",
+    "expiry": 1796418000,
+    "index": 1,
+    "size": 9
+   },
+   "creation": {
+    "spot": 1600.41,
+    "hourlyVol": 0.004616429067158682,
+    "horizonHours": 24.5,
+    "sigmaToExpiry": 0.022850158087782145,
+    "fairProbability": 0.9943522611303193,
+    "openBps": 9900,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 155623600959978,
+   "pda": "6p9B9caioXKkQq9VrdGFFNVHQohRqYi4JYVXEbST3Wtq",
+   "asset": "ETH",
+   "comparator": ">",
+   "strike": 1530,
+   "name": "ETH > $1530 at 12-04 21:00 UTC?",
+   "endTs": 1796418000,
+   "createdAt": 1796329802,
+   "createTx": "4hfJddDUdCHMCFwPW5kzCiH2vYLrs61rkFyZbTyeD7mFweokaSgMmYDNnVDHeruPaqZr4XpWmXMxWBytWwq2wL4n",
+   "status": "open",
+   "ladder": {
+    "asset": "ETH",
+    "expiry": 1796418000,
+    "index": 2,
+    "size": 9
+   },
+   "creation": {
+    "spot": 1600.41,
+    "hourlyVol": 0.004616429067158682,
+    "horizonHours": 24.5,
+    "sigmaToExpiry": 0.022850158087782145,
+    "fairProbability": 0.9748604975083511,
+    "openBps": 9749,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 120660282254811,
+   "pda": "GRYP5hUHdLh4ji63xxVDLCU1Xbyn4qo1Xn9fwJKNrgTS",
+   "asset": "ETH",
+   "comparator": ">",
+   "strike": 1545,
+   "name": "ETH > $1545 at 12-04 21:00 UTC?",
+   "endTs": 1796418000,
+   "createdAt": 1796329803,
+   "createTx": "62PAwKWtRuiAkWoNdgB3GpbXVBkVB445wyVhD7yDvWjq6uDvxbKx8R76YnrbhhryNuGoCLdGHfPAc9mVHTAMadin",
+   "status": "open",
+   "ladder": {
+    "asset": "ETH",
+    "expiry": 1796418000,
+    "index": 3,
+    "size": 9
+   },
+   "creation": {
+    "spot": 1600.41,
+    "hourlyVol": 0.004616429067158682,
+    "horizonHours": 24.5,
+    "sigmaToExpiry": 0.022850158087782145,
+    "fairProbability": 0.9370681069835951,
+    "openBps": 9371,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 26381108057715,
+   "pda": "EyTjNYxzgM1A1dAsWJ2WqethG2AFYWQPb29QZoyv3FFQ",
+   "asset": "ETH",
+   "comparator": ">",
+   "strike": 1565,
+   "name": "ETH > $1565 at 12-04 21:00 UTC?",
+   "endTs": 1796418000,
+   "createdAt": 1796329804,
+   "createTx": "449qb73xnABRaycDTgSsWyQ4qQnqLRaDD6ih36Te1XNqTistBPt4XBC81q4pBJdNzvA4NhM2BSbgWQZ1nobeZxSS",
+   "status": "open",
+   "ladder": {
+    "asset": "ETH",
+    "expiry": 1796418000,
+    "index": 4,
+    "size": 9
+   },
+   "creation": {
+    "spot": 1600.41,
+    "hourlyVol": 0.004616429067158682,
+    "horizonHours": 24.5,
+    "sigmaToExpiry": 0.022850158087782145,
+    "fairProbability": 0.833412289965132,
+    "openBps": 8334,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 101213552041947,
+   "pda": "4pD7tJLNTPnAou9HqgzhUgmxHGCXvPYRCtavfQJUBAWp",
+   "asset": "ETH",
+   "comparator": ">",
+   "strike": 1580,
+   "name": "ETH > $1580 at 12-04 21:00 UTC?",
+   "endTs": 1796418000,
+   "createdAt": 1796329805,
+   "createTx": "y7GTA2eZ4h6V4VAR6iVd91gfGBSMF3b4T6iEueiYJzAQsnnZ2DuAXEzXopgqUioZJmLBjPThCFGTQ5KTpXDDARx",
+   "status": "open",
+   "ladder": {
+    "asset": "ETH",
+    "expiry": 1796418000,
+    "index": 5,
+    "size": 9
+   },
+   "creation": {
+    "spot": 1600.41,
+    "hourlyVol": 0.004616429067158682,
+    "horizonHours": 24.5,
+    "sigmaToExpiry": 0.022850158087782145,
+    "fairProbability": 0.7089355998158999,
+    "openBps": 7089,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 182209369662194,
+   "pda": "CJybZssGkb5Y9fyHBFndWXWisTgRKeMCyT2RWEnZpfD7",
+   "asset": "ETH",
+   "comparator": ">",
+   "strike": 1600,
+   "name": "ETH > $1600 at 12-04 21:00 UTC?",
+   "endTs": 1796418000,
+   "createdAt": 1796329806,
+   "createTx": "3Rw4gTAZePMBmExcGUpgMJCS9VBy5q8WiNke1MNzsjRLxzXmgySacZG9T4BXnXYHWQoQT87WdfY1fPn2qYkhSJMF",
+   "status": "open",
+   "ladder": {
+    "asset": "ETH",
+    "expiry": 1796418000,
+    "index": 6,
+    "size": 9
+   },
+   "creation": {
+    "spot": 1600.41,
+    "hourlyVol": 0.004616429067158682,
+    "horizonHours": 24.5,
+    "sigmaToExpiry": 0.022850158087782145,
+    "fairProbability": 0.49991536287412924,
+    "openBps": 4999,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 200973885034203,
+   "pda": "Hv2NBc3zz4oMVdo9Rre8fZTf2VkEXuVXmwgaKzdLGucS",
+   "asset": "ETH",
+   "comparator": ">",
+   "strike": 1620,
+   "name": "ETH > $1620 at 12-04 21:00 UTC?",
+   "endTs": 1796418000,
+   "createdAt": 1796329811,
+   "createTx": "58aLHqivwbX3ntacY4qPXTDTNRYKkMs5Bernhb5WnJ9Gu7ePNvvAqksh2oE23Xu5dkUVp7p8eHeGGPgMLq1W3gyw",
+   "status": "open",
+   "ladder": {
+    "asset": "ETH",
+    "expiry": 1796418000,
+    "index": 7,
+    "size": 9
+   },
+   "creation": {
+    "spot": 1600.41,
+    "hourlyVol": 0.004616429067158682,
+    "horizonHours": 24.5,
+    "sigmaToExpiry": 0.022850158087782145,
+    "fairProbability": 0.29326766877254645,
+    "openBps": 2933,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 26728902990389,
+   "pda": "8mBAof3Yj9dKrVkNb5s3urtF9v46zjxRFfE7tjaMeYwa",
+   "asset": "ETH",
+   "comparator": ">",
+   "strike": 1635,
+   "name": "ETH > $1635 at 12-04 21:00 UTC?",
+   "endTs": 1796418000,
+   "createdAt": 1796329814,
+   "createTx": "4p8XpGdZNnGUNLU8wmHpzixYdGMAeAN4aXLLo2FdJgtDdmnGmnCdh2VB7RtDyHcMoVfwWxrd55RpvPXqD2YnDvFN",
+   "status": "open",
+   "ladder": {
+    "asset": "ETH",
+    "expiry": 1796418000,
+    "index": 8,
+    "size": 9
+   },
+   "creation": {
+    "spot": 1600.41,
+    "hourlyVol": 0.004616429067158682,
+    "horizonHours": 24.5,
+    "sigmaToExpiry": 0.022850158087782145,
+    "fairProbability": 0.1717644909601726,
+    "openBps": 1718,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
    }
   }
