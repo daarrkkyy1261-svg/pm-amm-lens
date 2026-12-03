@@ -1,0 +1,25 @@
+name: floor-build
+on:
+  push:
+    paths: ['floor-pack.json', '.github/workflows/floor-build.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: halflife-keeper
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node floor-unpack.cjs
+      - run: npm install --no-audit --no-fund
+      - run: node test.hedge.mjs
+      - run: node build.cjs
+      - name: publish
+        run: |
+          git config user.name floor-build
+          git config user.email floor@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || (git commit -m "floor: unpack sources and build app.js" && git pull --rebase && git push)
