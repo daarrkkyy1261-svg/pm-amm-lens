@@ -21,5 +21,7 @@ jobs:
         run: |
           git config user.name floor-build
           git config user.email floor@users.noreply.github.com
+          printf 'node_modules\n' > .gitignore
+          git rm -r --cached -q node_modules || true
           git add -A
           git diff --cached --quiet || (git commit -m "floor: unpack sources and build app.js" && git pull --rebase && git push)
