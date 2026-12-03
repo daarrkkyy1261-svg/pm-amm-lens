@@ -18,10 +18,11 @@ Live site: https://daarrkkyy1261-svg.github.io/pm-amm-lens/
    | 24 hours | -49% | -95% | -87% | -62% |
 
    The dynamic pm-AMM loses about half at every horizon, matching the paper's 50% (SDK `expectedTerminalWealth`). Everything else gets worse the longer the market runs.
-2. **Opening price calibration**: opening each market at P = Φ((ln(S/K) − σ²T/2)/(σ√T)) beats a flat 50% (Brier 0.2026 vs 0.25). The usual standard-deviation volatility is inflated by fat tails; the robust estimator 1.4826·MAD is better calibrated (0.2026 vs 0.2063). The keeper and calculator use MAD.
-3. **Live keeper (`keeper/`, GitHub Actions every 30 min)**: creates markets through `@pm-amm/sdk` at that fair price and resolves them after expiry. Rule: median of the closing price of the minute ending at expiry from Coinbase, Kraken and Bitstamp; at least 2 venues, spread at most 0.5%; 5-minute dispute window; a GitHub issue labelled `dispute` pauses resolution; prices within 0.05% of the strike are left unresolved.
-4. **Receipts**: every resolution stores the venue prices, candle times, rule and transaction signature in `data/markets.json`. The site's *Re-verify* button re-fetches the candles in your browser and recomputes the outcome.
-5. **On-chain census (`lab/onchain.cjs`)**: reads every market account of the program from devnet.
+2. **Fees (`lab/fees.cjs`)**: with the program's 2% fee and an arbitrageur who only trades outside the fee band, the dynamic pm-AMM LP still loses 34% (1h), 29% (6h), 18% (24h) from adversarial flow alone, after earning 8%, 16%, 27% in arbitrage fees. Break-even needs non-informed volume of about 17x, 14x, 9x the LP capital. First and second half of the data agree within a few points.
+3. **Opening price calibration**: opening each market at P = Φ((ln(S/K) − σ²T/2)/(σ√T)) beats a flat 50% (Brier 0.2026 vs 0.25). The usual standard-deviation volatility is inflated by fat tails; the robust estimator 1.4826·MAD is better calibrated (0.2026 vs 0.2063). The keeper and calculator use MAD.
+4. **Live keeper (`keeper/`, GitHub Actions every 30 min)**: creates markets through `@pm-amm/sdk` at that fair price and resolves them after expiry. Rule: median of the closing price of the minute ending at expiry from Coinbase, Kraken and Bitstamp; at least 2 venues, spread at most 0.5%; 5-minute dispute window; a GitHub issue labelled `dispute` pauses resolution; prices within 0.05% of the strike are left unresolved.
+5. **Receipts**: every resolution stores the venue prices, candle times, rule and transaction signature in `data/markets.json`. The site's *Re-verify* button re-fetches the candles in your browser and recomputes the outcome.
+6. **On-chain census (`lab/onchain.cjs`)**: reads every market account of the program from devnet.
 
 ## Honest limits
 - Devnet only. The pm-AMM program's resolution key is the creator's, so settlement is verifiable evidence, not trustless on-chain. A mainnet version needs an oracle program and a bond.
