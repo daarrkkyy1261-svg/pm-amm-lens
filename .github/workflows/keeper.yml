@@ -1,0 +1,32 @@
+name: halflife-keeper
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: read
+concurrency: halflife-keeper
+jobs:
+  keeper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - name: run keeper (create markets, resolve expired ones)
+        env:
+          KEEPER_SECRET: ${{ secrets.KEEPER_SECRET }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node keeper/keeper.cjs
+      - name: refresh on-chain census (once a day)
+        run: |
+          if [ "$(date -u +%H)" = "06" ]; then node lab/onchain.cjs > /dev/null; fi
+      - name: publish data
+        run: |
+          git config user.name halflife-keeper
+          git config user.email keeper@users.noreply.github.com
+          git add data
+          git diff --cached --quiet || (git commit -m "keeper: update market data" && git pull --rebase && git push)
