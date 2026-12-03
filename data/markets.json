@@ -1,131 +1,374 @@
 {
- "updated": 1796323702,
- "markets": [
-  {
-   "id": 251900136721626,
-   "pda": "3Atf8VP5zqi2RkLuCoAfQx3st3zs2yVuAfwUkB95MThQ",
-   "asset": "SOL",
-   "comparator": ">",
-   "strike": 66.7,
-   "name": "SOL > $66.70 at 12-03 19:34 UTC?",
-   "endTs": 1796326491,
-   "createdAt": 1796322892,
-   "createTx": "4pJoKygLRntNMTV3DWuVFDgB8Q9kMmFTXdL5MYmZJgXrdAA9aoPtwTVRXq43a8jTGUWVEStRNR8NNW4QLKvRjcby",
-   "status": "open",
-   "creation": {
-    "spot": 66.7,
-    "hourlyVol": 0.008842220158702499,
-    "horizonHours": 1,
-    "sigmaToExpiry": 0.008842220158702499,
-    "fairProbability": 0.4982362268362275,
-    "openBps": 4982,
-    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma from 7d hourly returns"
-   }
-  },
-  {
-   "id": 1327251735867,
-   "pda": "2sJuo78BDD6e2iq2FfV9mwDbiEuhSQydmWM6HHxo7qEh",
-   "asset": "BTC",
-   "comparator": ">",
-   "strike": 51600,
-   "name": "BTC > $51600 at 12-03 19:34 UTC?",
-   "endTs": 1796326492,
-   "createdAt": 1796322893,
-   "createTx": "5QsahYMp4wWUEdM7Tjrche2UF5aKwcn8VeKALZMio1hmFDC9X41wcpe5sGC3VDcNMar9nuMEi6Y2eyCVWh2DsRNw",
-   "status": "open",
-   "creation": {
-    "spot": 51805.27,
-    "hourlyVol": 0.008281934211197887,
-    "horizonHours": 1,
-    "sigmaToExpiry": 0.008281934211197887,
-    "fairProbability": 0.6826923477069471,
-    "openBps": 6827,
-    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma from 7d hourly returns"
-   }
-  },
-  {
-   "id": 151823065346904,
-   "pda": "D41CWZqi5CWGK2wGvFprGWeLnMm5U45gJVMbnfSR3D3U",
-   "asset": "ETH",
-   "comparator": ">",
-   "strike": 1575,
-   "name": "ETH > $1575 at 12-04 00:34 UTC?",
-   "endTs": 1796344493,
-   "createdAt": 1796322894,
-   "createTx": "5jdjZkdLMLtXbpEwMFxyg6JFvruLgni7tfWg2GXZHfBwhpsvRFDzVTmzcLDS9DXwNoABCnV2kKow7GNsrGGazNa8",
-   "status": "open",
-   "creation": {
-    "spot": 1575.89,
-    "hourlyVol": 0.008431446329256307,
-    "horizonHours": 6,
-    "sigmaToExpiry": 0.0206527413003402,
-    "fairProbability": 0.5067924529790915,
-    "openBps": 5068,
-    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma from 7d hourly returns"
-   }
-  },
-  {
-   "id": 273184533245514,
-   "pda": "4nNwhVr2E2FV1rNeLamTHG3JU5gX38vbRx2V644UYBnK",
-   "asset": "SOL",
-   "comparator": ">",
-   "strike": 66,
-   "name": "SOL > $66.00 at 12-04 00:34 UTC?",
-   "endTs": 1796344494,
-   "createdAt": 1796322896,
-   "createTx": "4B28vh4HaLGxj2dnXo3K9sgUkwTy22xkQywk8woUb8gDNTWk6HjPBhe5eFPCehWDwKi3vFWNzditjyDCmFm81AwX",
-   "status": "open",
-   "creation": {
-    "spot": 66.72,
-    "hourlyVol": 0.008842220158702499,
-    "horizonHours": 6,
-    "sigmaToExpiry": 0.021658927582172412,
-    "fairProbability": 0.6879753047275832,
-    "openBps": 6880,
-    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma from 7d hourly returns"
-   }
-  },
-  {
-   "id": 181952955844168,
-   "pda": "9YY1Tk7A3ABZePM6wc12iUzpyFj6zGGmrKkEVpavqnfY",
-   "asset": "BTC",
-   "comparator": ">",
-   "strike": 52000,
-   "name": "BTC > $52000 at 12-04 18:48 UTC?",
-   "endTs": 1796410100,
-   "createdAt": 1796323701,
-   "createTx": "51NLEHYwfYqymDnPCrzLnnSRzD8an28MgK1GTJ41u873VxdAUbmLUT5JxigirviaHSeAgX744u1cn6tzU86wMgxy",
-   "status": "open",
-   "creation": {
-    "spot": 51962.62,
-    "hourlyVol": 0.004057544733718123,
-    "horizonHours": 24,
-    "sigmaToExpiry": 0.019877828412252888,
-    "fairProbability": 0.48160917711283396,
-    "openBps": 4816,
-    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
-   }
-  },
-  {
-   "id": 190245992235159,
-   "pda": "HGN2MLQLbsgfDK1WWsRKToh4gG49azunzfyQVWX8MZLD",
-   "asset": "ETH",
-   "comparator": ">",
-   "strike": 1560,
-   "name": "ETH > $1560 at 12-04 18:48 UTC?",
-   "endTs": 1796410101,
-   "createdAt": 1796323702,
-   "createTx": "g7F68fHjBggTkbJdiFqK1q6xnQquQsDVyUDvEDe7zt3mZE7M2bjdTRYD7c23gii7gsqPBtsr6YwjMDG2N6UWa6g",
-   "status": "open",
-   "creation": {
-    "spot": 1578.1,
-    "hourlyVol": 0.004575591231258689,
-    "horizonHours": 24,
-    "sigmaToExpiry": 0.02241572757627362,
-    "fairProbability": 0.6926656929322397,
-    "openBps": 6927,
-    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
-   }
-  }
- ]
+  "updated": 1796323702,
+  "markets": [
+    {
+      "id": 251900136721626,
+      "pda": "3Atf8VP5zqi2RkLuCoAfQx3st3zs2yVuAfwUkB95MThQ",
+      "asset": "SOL",
+      "comparator": ">",
+      "strike": 66.7,
+      "name": "SOL > $66.70 at 12-03 19:34 UTC?",
+      "endTs": 1796326491,
+      "createdAt": 1796322892,
+      "createTx": "4pJoKygLRntNMTV3DWuVFDgB8Q9kMmFTXdL5MYmZJgXrdAA9aoPtwTVRXq43a8jTGUWVEStRNR8NNW4QLKvRjcby",
+      "status": "open",
+      "creation": {
+        "spot": 66.7,
+        "hourlyVol": 0.008842220158702499,
+        "horizonHours": 1,
+        "sigmaToExpiry": 0.008842220158702499,
+        "fairProbability": 0.4982362268362275,
+        "openBps": 4982,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma from 7d hourly returns"
+      }
+    },
+    {
+      "id": 1327251735867,
+      "pda": "2sJuo78BDD6e2iq2FfV9mwDbiEuhSQydmWM6HHxo7qEh",
+      "asset": "BTC",
+      "comparator": ">",
+      "strike": 51600,
+      "name": "BTC > $51600 at 12-03 19:34 UTC?",
+      "endTs": 1796326492,
+      "createdAt": 1796322893,
+      "createTx": "5QsahYMp4wWUEdM7Tjrche2UF5aKwcn8VeKALZMio1hmFDC9X41wcpe5sGC3VDcNMar9nuMEi6Y2eyCVWh2DsRNw",
+      "status": "open",
+      "creation": {
+        "spot": 51805.27,
+        "hourlyVol": 0.008281934211197887,
+        "horizonHours": 1,
+        "sigmaToExpiry": 0.008281934211197887,
+        "fairProbability": 0.6826923477069471,
+        "openBps": 6827,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma from 7d hourly returns"
+      }
+    },
+    {
+      "id": 151823065346904,
+      "pda": "D41CWZqi5CWGK2wGvFprGWeLnMm5U45gJVMbnfSR3D3U",
+      "asset": "ETH",
+      "comparator": ">",
+      "strike": 1575,
+      "name": "ETH > $1575 at 12-04 00:34 UTC?",
+      "endTs": 1796344493,
+      "createdAt": 1796322894,
+      "createTx": "5jdjZkdLMLtXbpEwMFxyg6JFvruLgni7tfWg2GXZHfBwhpsvRFDzVTmzcLDS9DXwNoABCnV2kKow7GNsrGGazNa8",
+      "status": "open",
+      "creation": {
+        "spot": 1575.89,
+        "hourlyVol": 0.008431446329256307,
+        "horizonHours": 6,
+        "sigmaToExpiry": 0.0206527413003402,
+        "fairProbability": 0.5067924529790915,
+        "openBps": 5068,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma from 7d hourly returns"
+      }
+    },
+    {
+      "id": 273184533245514,
+      "pda": "4nNwhVr2E2FV1rNeLamTHG3JU5gX38vbRx2V644UYBnK",
+      "asset": "SOL",
+      "comparator": ">",
+      "strike": 66,
+      "name": "SOL > $66.00 at 12-04 00:34 UTC?",
+      "endTs": 1796344494,
+      "createdAt": 1796322896,
+      "createTx": "4B28vh4HaLGxj2dnXo3K9sgUkwTy22xkQywk8woUb8gDNTWk6HjPBhe5eFPCehWDwKi3vFWNzditjyDCmFm81AwX",
+      "status": "open",
+      "creation": {
+        "spot": 66.72,
+        "hourlyVol": 0.008842220158702499,
+        "horizonHours": 6,
+        "sigmaToExpiry": 0.021658927582172412,
+        "fairProbability": 0.6879753047275832,
+        "openBps": 6880,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma from 7d hourly returns"
+      }
+    },
+    {
+      "id": 181952955844168,
+      "pda": "9YY1Tk7A3ABZePM6wc12iUzpyFj6zGGmrKkEVpavqnfY",
+      "asset": "BTC",
+      "comparator": ">",
+      "strike": 52000,
+      "name": "BTC > $52000 at 12-04 18:48 UTC?",
+      "endTs": 1796410100,
+      "createdAt": 1796323701,
+      "createTx": "51NLEHYwfYqymDnPCrzLnnSRzD8an28MgK1GTJ41u873VxdAUbmLUT5JxigirviaHSeAgX744u1cn6tzU86wMgxy",
+      "status": "open",
+      "creation": {
+        "spot": 51962.62,
+        "hourlyVol": 0.004057544733718123,
+        "horizonHours": 24,
+        "sigmaToExpiry": 0.019877828412252888,
+        "fairProbability": 0.48160917711283396,
+        "openBps": 4816,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+      }
+    },
+    {
+      "id": 190245992235159,
+      "pda": "HGN2MLQLbsgfDK1WWsRKToh4gG49azunzfyQVWX8MZLD",
+      "asset": "ETH",
+      "comparator": ">",
+      "strike": 1560,
+      "name": "ETH > $1560 at 12-04 18:48 UTC?",
+      "endTs": 1796410101,
+      "createdAt": 1796323702,
+      "createTx": "g7F68fHjBggTkbJdiFqK1q6xnQquQsDVyUDvEDe7zt3mZE7M2bjdTRYD7c23gii7gsqPBtsr6YwjMDG2N6UWa6g",
+      "status": "open",
+      "creation": {
+        "spot": 1578.1,
+        "hourlyVol": 0.004575591231258689,
+        "horizonHours": 24,
+        "sigmaToExpiry": 0.02241572757627362,
+        "fairProbability": 0.6926656929322397,
+        "openBps": 6927,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+      }
+    },
+    {
+      "id": 140753433994170,
+      "pda": "8ZW54gA7Xe1PHUhQ4XE28JGkzudxnpdCPspC33BLLMHc",
+      "asset": "SOL",
+      "comparator": ">",
+      "strike": 61.05,
+      "name": "SOL > $61.05 at 12-04 20:00 UTC?",
+      "endTs": 1796414400,
+      "createdAt": 1796326409,
+      "createTx": "4GTZk6gDtyE1a7vYmkro4pVK2ZvZMugS4YLE1Q3RmFSy2hFU63KeQAyaJ7HQcCB6Tt6yUgciyFLE8RNEUooveeuo",
+      "status": "open",
+      "ladder": {
+        "asset": "SOL",
+        "expiry": 1796414400,
+        "index": 0,
+        "size": 9
+      },
+      "creation": {
+        "spot": 66.25,
+        "hourlyVol": 0.005501117303790201,
+        "horizonHours": 24.442222222222224,
+        "sigmaToExpiry": 0.02719701557152793,
+        "fairProbability": 0.9986139750368768,
+        "openBps": 9900,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+      }
+    },
+    {
+      "id": 101779460614030,
+      "pda": "CnyNisLsmYKxciQ5TsYpC7Knh8eXoMZzZ9Qg88kmDW5h",
+      "asset": "SOL",
+      "comparator": ">",
+      "strike": 61.9,
+      "name": "SOL > $61.90 at 12-04 20:00 UTC?",
+      "endTs": 1796414400,
+      "createdAt": 1796326410,
+      "createTx": "629b2yRErCYbAaBKkjjnY6B8KsEJKnAgPj7JNbeytXEFCWccRvnu6XxxKM8wgmvgaoahseduHKzjWEaJKuPHMh7t",
+      "status": "open",
+      "ladder": {
+        "asset": "SOL",
+        "expiry": 1796414400,
+        "index": 1,
+        "size": 9
+      },
+      "creation": {
+        "spot": 66.25,
+        "hourlyVol": 0.005501117303790201,
+        "horizonHours": 24.442222222222224,
+        "sigmaToExpiry": 0.02719701557152793,
+        "fairProbability": 0.9934961853677807,
+        "openBps": 9900,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+      }
+    },
+    {
+      "id": 73895180491279,
+      "pda": "8p2yMXGF3XZbUZMZBqGUcw1yi7aZv7uQBCH2NotmxNin",
+      "asset": "SOL",
+      "comparator": ">",
+      "strike": 62.75,
+      "name": "SOL > $62.75 at 12-04 20:00 UTC?",
+      "endTs": 1796414400,
+      "createdAt": 1796326412,
+      "createTx": "4qM9DHRyc2ySGGb8ChpWQtjfzzZ2VTwHP7vQEsxgJqJcMVfgM1vrT7kssdJdiK8k9kg13EyEcEu1PCeC7TPLYykW",
+      "status": "open",
+      "ladder": {
+        "asset": "SOL",
+        "expiry": 1796414400,
+        "index": 2,
+        "size": 9
+      },
+      "creation": {
+        "spot": 66.25,
+        "hourlyVol": 0.005501117303790201,
+        "horizonHours": 24.442222222222224,
+        "sigmaToExpiry": 0.02719701557152793,
+        "fairProbability": 0.9762657224386841,
+        "openBps": 9763,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+      }
+    },
+    {
+      "id": 98172957898907,
+      "pda": "81kqquCX11X67FqAUeTHdd9v3AtHddzyK3qfnW4e5buP",
+      "asset": "SOL",
+      "comparator": ">",
+      "strike": 63.6,
+      "name": "SOL > $63.60 at 12-04 20:00 UTC?",
+      "endTs": 1796414400,
+      "createdAt": 1796326413,
+      "createTx": "oTbEP39aaqhzX47ZhSJLLW2AWC5qf2vaZVBHtbuCKYMt6iVHFXRd85BknJ3VtbrkkZmoH57thAof5VcvtVEmQBK",
+      "status": "open",
+      "ladder": {
+        "asset": "SOL",
+        "expiry": 1796414400,
+        "index": 3,
+        "size": 9
+      },
+      "creation": {
+        "spot": 66.25,
+        "hourlyVol": 0.005501117303790201,
+        "horizonHours": 24.442222222222224,
+        "sigmaToExpiry": 0.02719701557152793,
+        "fairProbability": 0.9315420428228163,
+        "openBps": 9315,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+      }
+    },
+    {
+      "id": 206401396658312,
+      "pda": "6YRPxe7BSXCf9wPuWCNNiDqPxusmwmd9xtMJ1qrydWPN",
+      "asset": "SOL",
+      "comparator": ">",
+      "strike": 64.45,
+      "name": "SOL > $64.45 at 12-04 20:00 UTC?",
+      "endTs": 1796414400,
+      "createdAt": 1796326414,
+      "createTx": "5Dwaq6rpNgSRu4N6EMyPXZTPRx8EbwSNfFqQAks7AVAwJBy2gjXEGNkrhda2HheEfP6NiSRVGPTh32BW8gTnH16H",
+      "status": "open",
+      "ladder": {
+        "asset": "SOL",
+        "expiry": 1796414400,
+        "index": 4,
+        "size": 9
+      },
+      "creation": {
+        "spot": 66.25,
+        "hourlyVol": 0.005501117303790201,
+        "horizonHours": 24.442222222222224,
+        "sigmaToExpiry": 0.02719701557152793,
+        "fairProbability": 0.8411567693717725,
+        "openBps": 8412,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+      }
+    },
+    {
+      "id": 26203726563656,
+      "pda": "A8uyJg39Yref6XB8QT7NJkizfrhXxgHtZj3s3XbEBMNZ",
+      "asset": "SOL",
+      "comparator": ">",
+      "strike": 65.35,
+      "name": "SOL > $65.35 at 12-04 20:00 UTC?",
+      "endTs": 1796414400,
+      "createdAt": 1796326415,
+      "createTx": "24RsBRE1yW371HZetX8wHgrrepkp5kEjoyUMEtvD8y9Emug3FHTXkejEKHGfUefcSkyTMxNVQC7rDx6YMBd6Smoo",
+      "status": "open",
+      "ladder": {
+        "asset": "SOL",
+        "expiry": 1796414400,
+        "index": 5,
+        "size": 9
+      },
+      "creation": {
+        "spot": 66.25,
+        "hourlyVol": 0.005501117303790201,
+        "horizonHours": 24.442222222222224,
+        "sigmaToExpiry": 0.02719701557152793,
+        "fairProbability": 0.687694265735342,
+        "openBps": 6877,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+      }
+    },
+    {
+      "id": 216700356506161,
+      "pda": "DgHhkvkjzFHRudfhZmGZyTiH7k52styx8SbHCYZXyGCY",
+      "asset": "SOL",
+      "comparator": ">",
+      "strike": 66.25,
+      "name": "SOL > $66.25 at 12-04 20:00 UTC?",
+      "endTs": 1796414400,
+      "createdAt": 1796326416,
+      "createTx": "2791uBFJTRZWFVjL1WfsViemf7f6QPKj1UeThqimQLfte1LRv6fRCWnQCntdmxbCrQrf79Vjaee98kCzD9EdCdSq",
+      "status": "open",
+      "ladder": {
+        "asset": "SOL",
+        "expiry": 1796414400,
+        "index": 6,
+        "size": 9
+      },
+      "creation": {
+        "spot": 66.25,
+        "hourlyVol": 0.005501117303790201,
+        "horizonHours": 24.442222222222224,
+        "sigmaToExpiry": 0.02719701557152793,
+        "fairProbability": 0.49457511758936373,
+        "openBps": 4946,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+      }
+    },
+    {
+      "id": 13988251457783,
+      "pda": "88bd5A2ESb6gXzFgQDMKo65JZwqyqSHDGkHeSKP4mwJT",
+      "asset": "SOL",
+      "comparator": ">",
+      "strike": 67.15,
+      "name": "SOL > $67.15 at 12-04 20:00 UTC?",
+      "endTs": 1796414400,
+      "createdAt": 1796326421,
+      "createTx": "2kJDz3gxoMtLF5Rtf9VLQBhZanNaN3WJjatLNkPCdoj5o3VQd8BGnkCJ3SxcGUZv1A3JD7KTx1erf458kvNEZLSA",
+      "status": "open",
+      "ladder": {
+        "asset": "SOL",
+        "expiry": 1796414400,
+        "index": 7,
+        "size": 9
+      },
+      "creation": {
+        "spot": 66.25,
+        "hourlyVol": 0.005501117303790201,
+        "horizonHours": 24.442222222222224,
+        "sigmaToExpiry": 0.02719701557152793,
+        "fairProbability": 0.3051182203927209,
+        "openBps": 3051,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+      }
+    },
+    {
+      "id": 71038128093164,
+      "pda": "6am7vsRFnhDV54EU7qwHxTZU28u5pUegybdLiJCzYQ8J",
+      "asset": "SOL",
+      "comparator": ">",
+      "strike": 68.1,
+      "name": "SOL > $68.10 at 12-04 20:00 UTC?",
+      "endTs": 1796414400,
+      "createdAt": 1796326422,
+      "createTx": "53DoCbbUpLHYGujoHYrdgMvBYoLG5xYTffUYZE33Fh3scDy88jBrhonvfnN3SXSJ9oMECByJyqpDTMvcPBduPboY",
+      "status": "open",
+      "ladder": {
+        "asset": "SOL",
+        "expiry": 1796414400,
+        "index": 8,
+        "size": 9
+      },
+      "creation": {
+        "spot": 66.25,
+        "hourlyVol": 0.005501117303790201,
+        "horizonHours": 24.442222222222224,
+        "sigmaToExpiry": 0.02719701557152793,
+        "fairProbability": 0.15238126901144133,
+        "openBps": 1524,
+        "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+      }
+    }
+  ]
 }

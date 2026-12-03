@@ -1,107 +1,26 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Halflife: a market-maker lab for pm-AMM on Solana</title>
+<title>Floor: put a floor under your bag with prediction markets</title>
 <style>
-:root{--bg:#0b0d12;--card:#141823;--line:#242b3a;--tx:#e8ecf4;--mut:#8b94a8;--ac:#7cf0c4;--ac2:#8ea2ff;--bad:#ff7b8a;--warn:#ffcf6b}
+:root{--bg:#0b0d12;--card:#141823;--line:#242b3a;--tx:#e8ecf4;--mut:#8b94a8;--ac:#7cf0c4;--ac2:#8ea2ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:var(--ac2)}main{max-width:1060px;margin:0 auto;padding:0 20px 80px}
-header{padding:64px 0 24px}.tag{color:var(--ac);font:600 13px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
-h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:10px 0 16px;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--ac)}
-.lede{font-size:19px;color:#c4cbdb;max-width:760px}h2{font-size:26px;margin:56px 0 6px;letter-spacing:-.01em}.sub{color:var(--mut);margin:0 0 20px;max-width:780px}
-.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.big{font:700 34px ui-monospace,monospace;letter-spacing:-.02em}.mut{color:var(--mut);font-size:14px}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;font:600 12px ui-monospace,monospace;border:1px solid var(--line)}.open{color:var(--ac)}.resolved{color:var(--ac2)}.disputed,.contested{color:var(--warn)}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:500}
-button,select,input{background:#1b2130;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit}button{cursor:pointer}button:hover{border-color:var(--ac)}
-code,pre{font:13px ui-monospace,monospace}pre{background:#0f121a;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto}
+a{color:var(--ac2)}main{max-width:1060px;margin:0 auto;padding:0 20px 80px}header{padding:48px 0 20px}
+.tag{color:var(--ac);font:600 13px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:10px 0 14px;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--ac)}
+.lede{font-size:18px;color:#c4cbdb;max-width:780px}.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.big{font:700 28px ui-monospace,monospace}.mut{color:var(--mut);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:500}
+button,select{background:#1b2130;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}button.on{border-color:var(--ac);color:var(--ac)}
+.cta{width:100%;margin:14px 0 10px;background:var(--ac);color:#06130d;font-weight:700;padding:13px;border:0;font-size:17px}.cta:disabled{opacity:.5}
 .legend span{margin-right:14px;font-size:13px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
-.mkt{display:grid;gap:8px}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-.note{border-left:3px solid var(--warn);padding:6px 14px;color:#d8cfae;background:#1a1810;border-radius:0 8px 8px 0;font-size:14px}
-footer{color:var(--mut);font-size:14px;margin-top:60px}svg text{fill:#aab3c7;font:12px ui-monospace,monospace}
+.bar{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:5px 0}.bar b{display:block;height:12px;background:var(--ac2);border-radius:3px}.bar em{font-style:normal;color:var(--mut)}
+svg text{fill:#aab3c7;font:11px ui-monospace,monospace}input[type=range]{accent-color:#7cf0c4}
+.note{border-left:3px solid #ffcf6b;padding:6px 14px;color:#d8cfae;background:#1a1810;border-radius:0 8px 8px 0;font-size:14px;margin-top:18px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}.g3{grid-template-columns:1fr}}
 </style></head><body><main>
 <header><div class="tag">Perps &amp; Prediction Markets hackathon · Solana devnet</div>
-<h1>Halflife.<br><em>Does pm-AMM really cost LPs half?</em></h1>
-<p class="lede">pm-AMM is Paradigm's prediction-market AMM. Its promise: liquidity decays as √(time left), so LPs lose a <b>uniform</b> amount over the life of a market, about half their deposit. Halflife tests that promise on 35,442 real market windows, runs live markets on the deployed Solana program, and settles them from three independent exchanges with a receipt anyone can re-check.</p></header>
-
-<section class="grid g4" id="hero"></section>
-
-<h2>1. The backtest: LP outcomes on real prices</h2>
-<p class="sub">Each window is a market "asset &gt; strike at expiry" on 75 days of real 5-minute Coinbase candles (BTC, ETH, SOL; 1h, 6h, 24h horizons; 3 strikes). An informed arbitrageur moves each pool to the fair probability every 5 minutes. Same capital, same trader, four mechanisms. Fees off, so this is pure adverse selection.</p>
-<div class="grid g2"><div class="card"><b>Mean LP return by market length</b><div id="chartA"></div><div class="legend" id="legA"></div></div>
-<div class="card"><b>Is the opening price calibrated?</b><div class="mut">Predicted probability vs. how often YES actually won, on the opening price of every window.</div><div id="chartB"></div><div class="legend"><span><i style="background:#8b94a8"></i>standard-deviation volatility</span><span><i style="background:#7cf0c4"></i>robust (MAD) volatility</span></div><div class="mut" id="brier"></div></div></div>
-<p class="note" style="margin-top:14px">Honest limits: the arbitrageur is idealised (it always knows the fair price), fees are off, and 75 days is one volatility regime. The LP loss here is an upper bound on what the 2% fee would offset. The robust-volatility finding was computed on the same 75 days, so treat it as strong evidence, not proof.</p>
-
-<h2>1b. With the 2% fee: what volume does an LP need?</h2>
-<p class="sub">pm-AMM charges 2% on the USDC leg. A rational arbitrageur now trades only when the gap beats the fee, and the fee he pays is LP income. Dynamic pm-AMM, same windows, MAD volatility. Break-even volume is how much non-informed trading, as a multiple of LP capital, pays for the remaining loss. The first and second half of the 75 days give nearly the same answer.</p>
-<div class="card"><table id="feeTbl"></table></div>
-
-<h2>2. Live markets on the real program</h2>
-<p class="sub">A keeper (GitHub Actions, every 30 minutes) opens markets on the deployed pm-AMM program at the model's fair price and resolves them after expiry. Resolution rule: median of the closing price of the minute that ends at expiry, from Coinbase, Kraken and Bitstamp. At least 2 venues must answer and agree within 0.5%, a 5-minute dispute window runs first, and prices within 0.05% of the strike are left unresolved. Anything else pauses resolution and is shown here.</p>
-<div id="markets" class="grid g2"></div>
-
-<h2>3. Fair-open calculator (live prices)</h2>
-<p class="sub">Pick a market. This reads live candles from Coinbase in your browser and computes the opening price the keeper would use. A 50% open on a market that is really 69% hands LPs a loss on the first trade.</p>
-<div class="card"><div class="row" style="justify-content:flex-start;gap:12px"><select id="cAsset"><option>BTC</option><option>ETH</option><option selected>SOL</option></select>
-<label>strike offset <select id="cOff"><option value="-1">-1σ</option><option value="-0.5">-0.5σ</option><option value="0" selected>at spot</option><option value="0.5">+0.5σ</option><option value="1">+1σ</option></select></label>
-<label>expires in <select id="cH"><option value="1">1h</option><option value="6">6h</option><option value="24" selected>24h</option><option value="48">48h</option></select></label><button id="cGo">Compute</button></div><pre id="cOut">press Compute</pre></div>
-
-<h2>4. What is on-chain right now</h2>
-<p class="sub">Every account of the deployed pm-AMM program on devnet, read directly from the chain.</p>
-<div class="grid g4" id="chain"></div>
-<p class="sub" style="margin-top:12px">Of the markets past their end time, <b id="stuck">?</b> are still unresolved because the program only lets the creator resolve. This is the gap the resolver fills.</p>
-
-<h2>5. How it works</h2>
-<div class="grid g2"><div class="card"><b>Open</b><p class="mut">Spot and volatility come from Coinbase hourly candles. Opening price P = Φ((ln(S/K) − σ²T/2)/(σ√T)), with σ = 1.4826·MAD, the estimator the backtest scored best. The market is created through <code>@pm-amm/sdk</code> with that price as <code>initialPriceBps</code>.</p></div>
-<div class="card"><b>Resolve</b><p class="mut">After expiry plus the dispute window, the keeper fetches the three venues' candles, applies the rule above, signs <code>resolveMarket</code>, and stores the evidence next to the transaction signature. Open a GitHub issue labelled <code>dispute</code> that mentions the market and resolution pauses.</p></div>
-<div class="card"><b>Verify</b><p class="mut">Each resolved card has a <i>Re-verify</i> button. It fetches the same three candles in your browser and recomputes the median and the outcome. You do not have to trust the keeper.</p></div>
-<div class="card"><b>What this is not</b><p class="mut">The program's resolution key is the creator's, so this is verifiable evidence, not trustless on-chain settlement. It is devnet only. A mainnet version would need an on-chain oracle program and a bond.</p></div></div>
-<footer>Built during the hackathon. Data: <a href="data/backtest.json">backtest.json</a> · <a href="data/onchain.json">onchain.json</a> · <a href="data/fees.json">fees.json</a> · <a href="data/markets.json">markets.json</a> · <a id="repo" href="https://github.com/daarrkkyy1261-svg/pm-amm-lens">source</a></footer>
-</main>
-<script>
-const $=s=>document.querySelector(s),fmt=(v,d=1)=>(v*100).toFixed(d)+'%',J=u=>fetch(u).then(r=>r.json());
-const COL={pm:'#7cf0c4',st:'#8ea2ff',cp:'#ffcf6b',lm:'#ff7b8a'};
-const Phi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
-function bars(el,groups,series,min){const W=520,H=270,l=44,b=34,gw=(W-l)/groups.length;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;
- for(let t=0;t<=100;t+=25){const y=8+(H-b-8)*(t/100);s+=`<line x1="${l}" x2="${W}" y1="${y}" y2="${y}" stroke="#242b3a"/><text x="2" y="${y+4}">-${t}%</text>`}
- groups.forEach((g,i)=>{const bw=(gw-14)/series.length;series.forEach((k,j)=>{const v=Math.min(1,Math.max(0,-g.v[k.k]));const h=(H-b-8)*v;s+=`<rect x="${l+i*gw+7+j*bw}" y="${H-b-h}" width="${bw-3}" height="${h}" rx="3" fill="${k.c}"/><text x="${l+i*gw+7+j*bw}" y="${H-b-h-4}" font-size="10">${(v*100).toFixed(0)}</text>`});s+=`<text x="${l+i*gw+gw/2-14}" y="${H-12}">${g.n}</text>`});return el.innerHTML=s+'</svg>'}
-function calib(el,a,b){const W=420,H=300,l=36,S=Math.min(W-l,H-30);const X=p=>l+p*S,Y=p=>H-24-p*S;let s=`<svg viewBox="0 0 ${W} ${H}" width="100%"><line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="#394156" stroke-dasharray="4"/>`;
- for(const [d,c] of [[a,'#8b94a8'],[b,'#7cf0c4']]){const pts=d.filter(x=>x.n>0);s+=`<polyline fill="none" stroke="${c}" stroke-width="2" points="${pts.map(x=>X(x.predicted)+','+Y(x.realised)).join(' ')}"/>`;pts.forEach(x=>s+=`<circle cx="${X(x.predicted)}" cy="${Y(x.realised)}" r="${Math.max(3,Math.min(8,Math.sqrt(x.n)/12))}" fill="${c}"/>`)}
- s+=`<text x="${l}" y="${H-6}">predicted</text><text x="2" y="14">realised</text></svg>`;el.innerHTML=s}
-(async()=>{
- const [bt,oc,mk]=await Promise.all([J('data/backtest.json'),J('data/onchain.json'),J('data/markets.json')]);
- const avg=(h,k)=>{const r=bt.rows.filter(x=>x.horizonMin===h&&x.open==='fair');return r.reduce((s,x)=>s+x[k].mean,0)/r.length};
- const H=[[60,'1 hour'],[360,'6 hours'],[1440,'24 hours']];
- const K=[['pmAmm','pm-AMM (dynamic)',COL.pm,'pm'],['pmAmmStatic','pm-AMM static L',COL.st,'st'],['constantProduct','constant product',COL.cp,'cp'],['lmsr','LMSR',COL.lm,'lm']];
- bars($('#chartA'),H.map(([h,n])=>({n,v:Object.fromEntries(K.map(k=>[k[3],avg(h,k[0])]))})),K.map(k=>({k:k[3],c:k[2]})));
- $('#legA').innerHTML=K.map(k=>`<span><i style="background:${k[2]}"></i>${k[1]}</span>`).join('');
- calib($('#chartB'),bt.calibration,bt.robust.calibration);
- $('#brier').textContent=`Brier score (lower is better): flat 50% ${bt.notes.brierFlat50.toFixed(4)}, std-dev σ ${bt.robust.brierStd.toFixed(4)}, robust σ ${bt.robust.brierRobust.toFixed(4)}.`;
- const d1=avg(60,'pmAmm'),d24=avg(1440,'pmAmm'),s1=avg(60,'pmAmmStatic'),s24=avg(1440,'pmAmmStatic');
- $('#hero').innerHTML=[[bt.notes.windows.toLocaleString(),'real market windows replayed'],[fmt(-d1,0)+' → '+fmt(-d24,0),'dynamic pm-AMM LP loss, 1h → 24h market'],[fmt(-s1,0)+' → '+fmt(-s24,0),'same curve with static liquidity, 1h → 24h'],[oc.total.toLocaleString(),'pm-AMM markets read on-chain']].map(([a,b])=>`<div class="card"><div class="big">${a}</div><div class="mut">${b}</div></div>`).join('');
- $('#chain').innerHTML=[[oc.total,'markets on the program'],[oc.resolved,'resolved'],[oc.unresolvedPastExpiry,'expired, never resolved'],[(oc.unresolvedPastExpiry/(oc.unresolvedPastExpiry+oc.resolved)*100).toFixed(1)+'%','of finished markets stuck']].map(([a,b])=>`<div class="card"><div class="big">${a}</div><div class="mut">${b}</div></div>`).join('');
- $('#stuck').textContent=oc.unresolvedPastExpiry.toLocaleString()+' ('+(oc.unresolvedPastExpiry/(oc.unresolvedPastExpiry+oc.resolved)*100).toFixed(0)+'%)';
- renderMarkets(mk)})();
- J('data/fees.json').then(f=>{const rows=f.rows.filter(r=>r.part==='all'&&r.fee==='fee'),nf=f.rows.filter(r=>r.part==='all'&&r.fee==='nofee'),hv=(h,p)=>f.rows.find(r=>r.horizonMin===h&&r.part===p&&r.fee==='fee').breakEvenNoiseVolume;
-  $('#feeTbl').innerHTML='<tr><th>market length</th><th>LP return, no fee</th><th>fee income from arbitrage</th><th>LP return with 2% fee</th><th>break-even noise volume</th><th>1st half / 2nd half</th></tr>'+rows.map(r=>{const n=nf.find(x=>x.horizonMin===r.horizonMin);return `<tr><td>${r.horizonMin/60}h</td><td>${fmt(n.meanReturn,0)}</td><td>+${fmt(r.feeIncome,0)}</td><td><b>${fmt(r.meanReturn,0)}</b></td><td><b>${r.breakEvenNoiseVolume.toFixed(0)}x capital</b></td><td class="mut">${hv(r.horizonMin,'first').toFixed(0)}x / ${hv(r.horizonMin,'second').toFixed(0)}x</td></tr>`}).join('')});
-
-const ex=(t,k)=>`https://explorer.solana.com/${t}?cluster=devnet`;
-function renderMarkets(mk){const now=Date.now()/1e3;$('#markets').innerHTML=(mk.markets||[]).slice().sort((a,b)=>b.endTs-a.endTs).map(m=>{const c=m.creation||{},r=m.resolution;const left=m.endTs-now;
- const t=left>0?`ends in ${left>3600?(left/3600).toFixed(1)+'h':Math.ceil(left/60)+'m'}`:'expired '+new Date(m.endTs*1e3).toISOString().slice(5,16).replace('T',' ')+' UTC';
- return `<div class="card mkt"><div class="row"><b>${m.name}</b><span class="pill ${m.status}">${m.status}</span></div>
- <div class="mut">${t} · opened at <b>${fmt(c.openBps/1e4)}</b> (spot ${c.spot}, σ to expiry ${fmt(c.sigmaToExpiry,2)}) · <a href="${ex('address/'+m.pda)}">market</a> · <a href="${ex('tx/'+m.createTx)}">create tx</a></div>
- ${r&&r.side?`<div>Resolved <b>${r.side.toUpperCase()}</b>: median <b>${r.median}</b> vs strike ${m.strike} from ${r.venues} venues, spread ${fmt(r.spread,3)} · <a href="${ex('tx/'+r.tx)}">resolve tx</a> <button data-v="${m.id}">Re-verify in browser</button><div class="mut" id="v${m.id}"></div></div>`:''}
- ${r&&!r.side?`<div class="note">Not resolved: ${r.reason}</div>`:''}${m.flag?`<div class="note">${m.flag}</div>`:''}</div>`}).join('')||'<div class="card">The keeper is creating the first markets.</div>';
- document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>verify(mk.markets.find(m=>m.id==b.dataset.v)))}
-async function candle(v,a,end){const P={SOL:['SOL-USD','SOLUSD','solusd'],BTC:['BTC-USD','XBTUSD','btcusd'],ETH:['ETH-USD','ETHUSD','ethusd']}[a],o=end-60,iso=t=>new Date(t*1e3).toISOString().replace('.000Z','Z');
- if(v==='coinbase'){const d=await J(`https://api.exchange.coinbase.com/products/${P[0]}/candles?granularity=60&start=${iso(o)}&end=${iso(end)}`);return +d.find(x=>x[0]===o)[4]}
- if(v==='kraken'){const d=await J(`https://api.kraken.com/0/public/OHLC?pair=${P[1]}&interval=1&since=${o-1}`);const rows=d.result[Object.keys(d.result).find(k=>k!=='last')];return +rows.find(x=>x[0]===o)[4]}
- const d=await J(`https://www.bitstamp.net/api/v2/ohlc/${P[2]}/?step=60&limit=2&start=${o}`);return +d.data.ohlc.find(x=>+x.timestamp===o).close}
-async function verify(m){const el=$('#v'+m.id);el.textContent='fetching candles…';const rs=await Promise.allSettled(['coinbase','kraken','bitstamp'].map(v=>candle(v,m.asset,m.endTs)));
- const ok=rs.map((r,i)=>[['coinbase','kraken','bitstamp'][i],r]).filter(([,r])=>r.status==='fulfilled').map(([v,r])=>[v,r.value]);if(ok.length<2){el.textContent='fewer than 2 venues answered from your browser';return}
- const p=ok.map(x=>x[1]).sort((a,b)=>a-b),med=p.length%2?p[p.length>>1]:(p[p.length/2-1]+p[p.length/2])/2,side=med>m.strike?'YES':'NO';
- el.textContent=`Your browser got ${ok.map(([v,x])=>v+' '+x).join(', ')} → median ${med} → ${side}. Keeper said ${m.resolution.side.toUpperCase()}: ${side.toLowerCase()===m.resolution.side?'match':'MISMATCH'}.`}
-$('#cGo').onclick=async()=>{const a=$('#cAsset').value,off=+$('#cOff').value,h=+$('#cH').value,o=$('#cOut');o.textContent='reading Coinbase…';
- try{const pr={SOL:'SOL-USD',BTC:'BTC-USD',ETH:'ETH-USD'}[a];const [t,c]=await Promise.all([J(`https://api.exchange.coinbase.com/products/${pr}/ticker`),J(`https://api.exchange.coinbase.com/products/${pr}/candles?granularity=3600`)]);
- const cl=c.sort((x,y)=>x[0]-y[0]).map(x=>x[4]),r=[];for(let i=1;i<cl.length;i++)r.push(Math.log(cl[i]/cl[i-1]));const med=q=>[...q].sort((x,y)=>x-y)[q.length>>1],m=med(r),sr=1.4826*med(r.map(v=>Math.abs(v-m))),mean=r.reduce((s,v)=>s+v,0)/r.length,sd=Math.sqrt(r.reduce((s,v)=>s+(v-mean)**2,0)/(r.length-1));
- const S=+t.price,sig=sr*Math.sqrt(h),K=S*Math.exp(off*sig),p=(s)=>Phi((Math.log(S/K)-.5*s*s*h)/(s*Math.sqrt(h)));
- o.textContent=`${a} spot ${S}\nstrike ${K.toPrecision(6)}  (${a} > strike at +${h}h)\nrobust σ/hour ${fmt(sr,3)}   std σ/hour ${fmt(sd,3)}\nfair opening price  ${fmt(p(sr*1),1)}  (std-dev version: ${fmt(p(sd),1)}, flat: 50.0%)\ninitialPriceBps = ${Math.round(Math.min(.98,Math.max(.02,p(sr)))*1e4)}`}catch(e){o.textContent='could not read Coinbase from this browser: '+e.message}};
-</script></body></html>
+<h1>Floor.<br><em>Put a floor under your bag in one tap.</em></h1>
+<p class="lede">Options are out of reach for most people holding crypto. Floor builds the same protection from a strip of real prediction markets. Pick how much to protect and the price you cannot stomach falling below. It buys the exact mix of markets that pays you if the price drops, and shows you the cost before you tap.</p>
+<div class="row" style="margin-top:14px" id="assets"></div></header>
+<div id="app"><div class="card">Reading live markets from Solana devnet…</div></div>
+<p class="note">Devnet only, with free test funds from a throwaway browser wallet. Settlement comes from a keeper that uses the median of Coinbase, Kraken and Bitstamp, with a public dispute window. That keeper is a trusted party, and this is a prototype, not advice. How the markets are priced and settled is explained in <a href="research.html">the research behind it</a>. Code: <a href="https://github.com/daarrkkyy1261-svg/pm-amm-lens">GitHub</a>.</p>
+<script src="app.js"></script></main></body></html>

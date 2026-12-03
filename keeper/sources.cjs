@@ -33,6 +33,7 @@ async function bitstamp(a, end) {
 const median = (a) => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 async function settle(asset, endTs) {
+  endTs = Math.floor(endTs / 60) * 60;   // the minute that contains the expiry second: use the candle that ended at or before it
   const rs = await Promise.allSettled([coinbase(asset, endTs), kraken(asset, endTs), bitstamp(asset, endTs)]);
   const ok = rs.filter((r) => r.status === 'fulfilled').map((r) => r.value);
   const errors = rs.filter((r) => r.status === 'rejected').map((r) => String(r.reason.message || r.reason));
