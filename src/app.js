@@ -16,7 +16,25 @@ const FAUCET = "https://pm-amm-devnet.vercel.app/api/faucet";
 const KEY = "floor-burner";
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const conn = new Connection(RPC, "confirmed");
+const RPCS = [RPC, "https://solana-devnet.api.onfinality.io/public", "https://solana-devnet.gateway.tatum.io"];
+let rpcStart = Math.floor(Math.random() * RPCS.length);
+// Public devnet RPCs rate-limit browsers (and the 429 has no CORS headers). Fail over across endpoints and retry.
+async function failFetch(_url, init) {
+  let last;
+  for (let round = 0; round < 3; round++) {
+    for (let i = 0; i < RPCS.length; i++) {
+      const u = RPCS[(rpcStart + i) % RPCS.length];
+      try {
+        const r = await fetch(u, init);
+        if (r.status === 429 || r.status >= 500) { last = new Error("rpc " + r.status); continue; }
+        rpcStart = (rpcStart + i) % RPCS.length; return r;
+      } catch (e) { last = e; }
+    }
+    await new Promise((r) => setTimeout(r, 600 * (round + 1)));
+  }
+  throw last;
+}
+const conn = new Connection(RPC, { commitment: "confirmed", fetch: failFetch });
 const fmt = (n, d = 2) => (Number.isFinite(+n) ? Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : "–");
 
 function burner() {
