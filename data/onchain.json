@@ -1,0 +1,48 @@
+{
+ "generated": "2026-12-03T18:38:38.887Z",
+ "total": 5030,
+ "resolved": 3544,
+ "unresolvedPastExpiry": 658,
+ "byKind": {
+  "bot 5m rounds": {
+   "total": 380,
+   "resolved": 335
+  },
+  "other": {
+   "total": 4650,
+   "resolved": 3209
+  }
+ },
+ "calibration": [
+  {
+   "bin": "0-20%",
+   "n": 0,
+   "predicted": null,
+   "realisedYes": null
+  },
+  {
+   "bin": "20-40%",
+   "n": 0,
+   "predicted": null,
+   "realisedYes": null
+  },
+  {
+   "bin": "40-60%",
+   "n": 3544,
+   "predicted": 0.5000000003885401,
+   "realisedYes": 0.4195823927765237
+  },
+  {
+   "bin": "60-80%",
+   "n": 0,
+   "predicted": null,
+   "realisedYes": null
+  },
+  {
+   "bin": "80-100%",
+   "n": 0,
+   "predicted": null,
+   "realisedYes": null
+  }
+ ]
+}
