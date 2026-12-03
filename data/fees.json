@@ -1,0 +1,178 @@
+{
+ "generated": "2026-12-03T18:50:23.209Z",
+ "fee": 0.02,
+ "rows": [
+  {
+   "horizonMin": 60,
+   "fee": "fee",
+   "part": "all",
+   "n": 7344,
+   "meanReturn": -0.3375461401507385,
+   "arbVolume": 3.9092430399473517,
+   "feeIncome": 0.07818486079894692,
+   "breakEvenNoiseVolume": 16.877307007536928
+  },
+  {
+   "horizonMin": 60,
+   "fee": "nofee",
+   "part": "all",
+   "n": 7344,
+   "meanReturn": -0.4157096670493592,
+   "arbVolume": 4.483217471690752,
+   "feeIncome": 0
+  },
+  {
+   "horizonMin": 60,
+   "fee": "fee",
+   "part": "first",
+   "n": 3672,
+   "meanReturn": -0.3367374360449429,
+   "arbVolume": 3.8409378479462855,
+   "feeIncome": 0.07681875695892568,
+   "breakEvenNoiseVolume": 16.836871802247146
+  },
+  {
+   "horizonMin": 60,
+   "fee": "nofee",
+   "part": "first",
+   "n": 3672,
+   "meanReturn": -0.4123257459542217,
+   "arbVolume": 4.419111492581753,
+   "feeIncome": 0
+  },
+  {
+   "horizonMin": 60,
+   "fee": "fee",
+   "part": "second",
+   "n": 3672,
+   "meanReturn": -0.33835484425653556,
+   "arbVolume": 3.9775482319484152,
+   "feeIncome": 0.07955096463896805,
+   "breakEvenNoiseVolume": 16.917742212826777
+  },
+  {
+   "horizonMin": 60,
+   "fee": "nofee",
+   "part": "second",
+   "n": 3672,
+   "meanReturn": -0.4190935881445015,
+   "arbVolume": 4.547323450799742,
+   "feeIncome": 0
+  },
+  {
+   "horizonMin": 360,
+   "fee": "fee",
+   "part": "all",
+   "n": 4878,
+   "meanReturn": -0.286969272061549,
+   "arbVolume": 8.010175556122062,
+   "feeIncome": 0.16020351112244116,
+   "breakEvenNoiseVolume": 14.348463603077448
+  },
+  {
+   "horizonMin": 360,
+   "fee": "nofee",
+   "part": "all",
+   "n": 4878,
+   "meanReturn": -0.44619731643691657,
+   "arbVolume": 10.076904488971499,
+   "feeIncome": 0
+  },
+  {
+   "horizonMin": 360,
+   "fee": "fee",
+   "part": "first",
+   "n": 2448,
+   "meanReturn": -0.29525394100047564,
+   "arbVolume": 7.98682825580401,
+   "feeIncome": 0.15973656511608042,
+   "breakEvenNoiseVolume": 14.762697050023782
+  },
+  {
+   "horizonMin": 360,
+   "fee": "nofee",
+   "part": "first",
+   "n": 2448,
+   "meanReturn": -0.4547848028348267,
+   "arbVolume": 10.105194650781053,
+   "feeIncome": 0
+  },
+  {
+   "horizonMin": 360,
+   "fee": "fee",
+   "part": "second",
+   "n": 2430,
+   "meanReturn": -0.27862323520455357,
+   "arbVolume": 8.033695799405455,
+   "feeIncome": 0.1606739159881089,
+   "breakEvenNoiseVolume": 13.931161760227678
+  },
+  {
+   "horizonMin": 360,
+   "fee": "nofee",
+   "part": "second",
+   "n": 2430,
+   "meanReturn": -0.4375462190286547,
+   "arbVolume": 10.048404770407805,
+   "feeIncome": 0
+  },
+  {
+   "horizonMin": 1440,
+   "fee": "fee",
+   "part": "all",
+   "n": 1206,
+   "meanReturn": -0.17978156934012088,
+   "arbVolume": 13.49349652355771,
+   "feeIncome": 0.269869930471154,
+   "breakEvenNoiseVolume": 8.989078467006044
+  },
+  {
+   "horizonMin": 1440,
+   "fee": "nofee",
+   "part": "all",
+   "n": 1206,
+   "meanReturn": -0.44949744608277165,
+   "arbVolume": 19.29463896880481,
+   "feeIncome": 0
+  },
+  {
+   "horizonMin": 1440,
+   "fee": "fee",
+   "part": "first",
+   "n": 612,
+   "meanReturn": -0.1425403449257003,
+   "arbVolume": 13.5743404446673,
+   "feeIncome": 0.27148680889334575,
+   "breakEvenNoiseVolume": 7.127017246285015
+  },
+  {
+   "horizonMin": 1440,
+   "fee": "nofee",
+   "part": "first",
+   "n": 612,
+   "meanReturn": -0.4115142859331117,
+   "arbVolume": 19.499687235147302,
+   "feeIncome": 0
+  },
+  {
+   "horizonMin": 1440,
+   "fee": "fee",
+   "part": "second",
+   "n": 594,
+   "meanReturn": -0.21815131570649318,
+   "arbVolume": 13.410202786656921,
+   "feeIncome": 0.2682040557331385,
+   "breakEvenNoiseVolume": 10.907565785324659
+  },
+  {
+   "horizonMin": 1440,
+   "fee": "nofee",
+   "part": "second",
+   "n": 594,
+   "meanReturn": -0.488631611085452,
+   "arbVolume": 19.083377118633713,
+   "feeIncome": 0
+  }
+ ],
+ "halves": []
+}
