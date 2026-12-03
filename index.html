@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pm-AMM Lens: what does liquidity design cost traders and LPs?</title>
+<style>
+:root{--bg:#0b0e14;--card:#131824;--tx:#e6e9f0;--mu:#8b95a9;--pm:#14f195;--cp:#ff6b6b;--lm:#9945ff;--ln:#232a3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}h1{font-size:28px;margin:0 0 6px}h2{font-size:18px;margin:0 0 8px}
+p.lead{color:var(--mu);margin:0 0 22px;max-width:760px}.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:18px;margin-bottom:18px}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}label{color:var(--mu);font-size:13px;display:block}input[type=range]{width:230px}
+.k{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--ln);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:500}
+canvas{width:100%;height:260px;display:block}.big{font-size:26px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.stat{background:#0e1320;border:1px solid var(--ln);border-radius:10px;padding:12px}
+small,.mu{color:var(--mu)}.good{color:var(--pm)}.bad{color:var(--cp)}button{background:var(--pm);color:#04130c;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+</style></head><body><main>
+<h1>pm-AMM Lens</h1>
+<p class="lead">Prediction-market liquidity on Solana is mostly order books because generic AMMs are a poor fit for outcome tokens. This tool puts numbers on that. Pick a market price and a pool size, and see what a trader pays and what an LP keeps under the pm-AMM (Paradigm, Moallemi and Robinson 2024) versus a constant-product pool and LMSR, all funded with the same capital at risk. Everything runs in your browser, no wallet, no transactions.</p>
+
+<div class="card"><h2>1. What does a trade cost?</h2>
+<div class="row"><div><label>YES price: <b id="Pv">50</b>%</label><input id="P" type="range" min="5" max="95" value="50"></div>
+<div><label>Pool value at 50%: $<b id="Vv">10000</b></label><input id="V" type="range" min="1000" max="100000" step="1000" value="10000"></div>
+<div><label>Trade size: $<b id="Av">500</b></label><input id="A" type="range" min="10" max="10000" step="10" value="500"></div></div>
+<div class="stats" style="margin-top:14px" id="stats"></div>
+<canvas id="c1" width="900" height="260"></canvas>
+<p class="mu"><span class="k" style="background:var(--pm)"></span>pm-AMM <span class="k" style="background:var(--cp);margin-left:12px"></span>constant product <span class="k" style="background:var(--lm);margin-left:12px"></span>LMSR. Slippage = average fill price versus the quoted price, buying YES with USDC. Fees excluded so only the curve is compared.</p>
+<table id="tbl"></table></div>
+
+<div class="card"><h2>2. What does the LP keep?</h2>
+<p class="mu" style="margin-top:0">Monte Carlo of a market on an underlying score (Gaussian score dynamics) with arbitrageurs keeping the pool at the fair price. LP wealth at expiry as a share of what they put in, before fees. Constant product and the static pm-AMM end near zero. The dynamic pm-AMM, which withdraws liquidity as expiry nears, returns about half in expectation, as the paper proves.</p>
+<div class="row"><button id="run">Re-run simulation</button><span class="mu" id="simmeta"></span></div>
+<div class="stats" style="margin-top:14px" id="sim"></div>
+<canvas id="c2" width="900" height="260"></canvas>
+<p class="mu">One sample path of LP wealth (share of initial value) from open to expiry: <span class="k" style="background:var(--pm)"></span>dynamic pm-AMM incl. withdrawn liquidity <span class="k" style="background:var(--lm);margin-left:12px"></span>static pm-AMM <span class="k" style="background:var(--cp);margin-left:12px"></span>constant product.</p></div>
+
+<div class="card"><h2>Why it matters, and the model behind it</h2>
+<p class="mu">pm-AMM invariant: (y−x)Φ((y−x)/L) + Lφ((y−x)/L) − y = 0, price = Φ((y−x)/L), pool value = L·φ(Φ⁻¹(P)). Liquidity concentrates near 50% and thins at the extremes where outcome tokens are most predictable. Tests in <code>test.js</code> check the invariant, pricing and the 50% LP result. Built for the Solana Perps and Prediction Markets hackathon. Open source math in <code>lib.js</code>, about 150 lines.</p></div>
+</main>
+<script src="lib.js"></script><script>
+const $=id=>document.getElementById(id);
+const COL={pm:'#14f195',cp:'#ff6b6b',lmsr:'#9945ff'};
+function axes(ctx,w,h,xl,yl){ctx.strokeStyle='#232a3b';ctx.fillStyle='#8b95a9';ctx.font='11px system-ui';ctx.lineWidth=1;for(let i=0;i<=4;i++){const y=10+(h-30)*i/4;ctx.beginPath();ctx.moveTo(44,y);ctx.lineTo(w-8,y);ctx.stroke();ctx.fillText(yl(1-i/4),2,y+4)}xl.forEach(([f,t])=>ctx.fillText(t,44+(w-52)*f-10,h-6))}
+function line(ctx,pts,w,h,color,ymax){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();pts.forEach(([fx,v],i)=>{const x=44+(w-52)*fx,y=10+(h-30)*(1-Math.min(v/ymax,1));i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+function fmt(x){return (x*100).toFixed(2)+'%'}
+function draw1(){const P=+$('P').value/100,V=+$('V').value,A=+$('A').value;
+$('Pv').textContent=(P*100).toFixed(0);$('Vv').textContent=V;$('Av').textContent=A;
+const r=PM.compare(P,V,[A])[0];
+const names={pm:'pm-AMM',cp:'Constant product',lmsr:'LMSR'};
+$('stats').innerHTML=['pm','cp','lmsr'].map(k=>`<div class="stat"><small>${names[k]}</small><div class="big" style="color:${COL[k]}">${fmt(r[k].slip)}</div><small>avg fill ${(r[k].avg*100).toFixed(2)}c, price moves to ${(r[k].endPrice*100).toFixed(1)}c</small></div>`).join('');
+const N=40,max=V*0.5,sizes=Array.from({length:N},(_,i)=>max*(i+1)/N),rows=PM.compare(P,V,sizes);
+const c=$('c1'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+let ym=Math.max(...rows.map(r=>r.cp.slip),0.01);
+axes(ctx,c.width,c.height,[[0,'$0'],[0.5,'$'+Math.round(max/2)],[1,'$'+Math.round(max)]],f=>(f*ym*100).toFixed(0)+'%');
+['pm','cp','lmsr'].forEach(k=>line(ctx,rows.map((r,i)=>[(i+1)/N,r[k].slip]),c.width,c.height,COL[k],ym));
+const ts=[A/4,A/2,A,A*2].map(Math.round).filter(x=>x>0),rr=PM.compare(P,V,ts);
+$('tbl').innerHTML='<tr><th>Trade size</th><th>pm-AMM</th><th>Constant product</th><th>LMSR</th><th>pm-AMM saves vs CP</th></tr>'+rr.map(r=>`<tr><td>$${r.size}</td><td>${fmt(r.pm.slip)}</td><td>${fmt(r.cp.slip)}</td><td>${fmt(r.lmsr.slip)}</td><td class="good">${((1-r.pm.slip/r.cp.slip)*100).toFixed(0)}%</td></tr>`).join('')}
+let seed=7;
+function draw2(){const s=PM.simulateLP({paths:1500,steps:120,seed:seed++});
+$('simmeta').textContent='1,500 simulated markets, 120 steps, seed '+(seed-1);
+const m=s.mean,p=x=>(x*100).toFixed(1)+'%';
+$('sim').innerHTML=[['Dynamic pm-AMM',m.dynamic,'pm'],['Static pm-AMM',m.static,'lmsr'],['Constant product',m.cp,'cp']].map(([n,v,k])=>`<div class="stat"><small>${n}, mean LP wealth at expiry</small><div class="big" style="color:${COL[k]}">${p(v)}</div></div>`).join('');
+const c=$('c2'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);axes(ctx,c.width,c.height,[[0,'open'],[0.5,'half'],[1,'expiry']],f=>(f*1.2*100).toFixed(0)+'%');
+[['dy','pm'],['st','lmsr'],['cp','cp']].forEach(([key,k])=>line(ctx,s.sample.map(q=>[q.t,q[key]]),c.width,c.height,COL[k],1.2))}
+['P','V','A'].forEach(i=>$(i).addEventListener('input',draw1));$('run').onclick=draw2;draw1();draw2();
+</script></body></html>
