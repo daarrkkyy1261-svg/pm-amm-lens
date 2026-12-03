@@ -138,7 +138,7 @@ function chart() {
     a += (a ? "L" : "M") + x(s).toFixed(1) + " " + y(idealPut(s, S.F, N)).toFixed(1);
     b += (b ? "L" : "M") + x(s).toFixed(1) + " " + y(stripPayoff(legs, s)).toFixed(1);
   }
-  const ticks = [lo, (lo + hi) / 2, hi].map((v) => `<text x="${x(v)}" y="${H - 14}" text-anchor="middle">${px(S.asset, v)}</text>`).join("");
+  const ticks = [[lo, "start"], [(lo + hi) / 2, "middle"], [hi, "end"]].map(([v, an]) => `<text x="${x(v)}" y="${H - 14}" text-anchor="${an}">${px(S.asset, v)}</text>`).join("");
   const yt = [0, 0.5, 1].map((f) => `<text x="${P - 6}" y="${y(ymax * 0.9 * f) + 4}" text-anchor="end">${money(ymax * 0.9 * f, 0)}</text><line x1="${P}" x2="${W - 10}" y1="${y(ymax * 0.9 * f)}" y2="${y(ymax * 0.9 * f)}" stroke="#1d2433"/>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Payout if ${S.asset} ends at each price">${yt}
   <rect x="${P}" y="12" width="${Math.max(x(S.F) - P, 0)}" height="${H - P - 12}" fill="#7cf0c4" opacity=".05"/>
@@ -193,14 +193,12 @@ function render() {
     <div class="wal">${hasFunds ? "" : "First time here? "}Floor makes a throwaway wallet in this browser and tops it up with free test money. <span class="mut">${kp.publicKey.toBase58().slice(0, 4)}…${kp.publicKey.toBase58().slice(-4)} · ${fmt(S.bal.usdc, 0)} test USDC</span></div>
     <div id="log" class="mut"></div>
    </div>
-   <div class="card viz"><div class="row"><b>Your payout at expiry</b><span class="pill">${expiryText()}</span></div>${good ? chart() : ""}</div>
+   <div class="rcol"><div class="card viz"><div class="row"><b>Your payout at expiry</b><span class="pill">${expiryText()}</span></div>${good ? chart() : ""}</div>
+   <div class="card"><b>What the crowd expects</b><p class="mut">Chance ${S.asset} lands in each band at expiry, read from the live prices of the ${S.mk.length} markets.</p>${density()}</div></div>
   </div>
-  <div class="grid g2">
-   <div class="card"><b>What the crowd expects</b><p class="mut">Chance ${S.asset} lands in each band at expiry, read from the live prices of the ${S.mk.length} markets.</p>${density()}</div>
-   <div class="card"><b>What you are buying</b><p class="mut">Each row is a real prediction market on Solana. You hold the NO side: it pays $1 per token if the price ends at or below that level.</p>
+  <div class="card" style="margin-top:16px"><b>What you are buying</b><p class="mut">Each row is a real prediction market on Solana. You hold the NO side: it pays $1 per token if the price ends at or below that level.</p>
     <table><tr><th>Market</th><th>You get</th><th>You pay</th></tr>${S.legs.map((l) => `<tr><td><a href="https://explorer.solana.com/address/${l.m.pda}?cluster=devnet" target="_blank" rel="noopener">${S.asset} ≤ ${px(S.asset, l.strike)}</a></td><td>${fmt(l.tokens, 2)} tokens</td><td>${money(l.usdc / 1e6)}</td></tr>`).join("")}</table></div>
-  </div>
-  <div class="card" style="margin-top:14px"><b>Your floors</b><div id="pos" class="mut">Loading…</div></div>`;
+  <div class="card" style="margin-top:16px"><b>Your floors</b><div id="pos" class="mut">Loading…</div></div>`;
   document.querySelectorAll("[data-a]").forEach((b) => b.onclick = async () => { S.cur = S.live.find((g) => g[0].ladder.asset === b.dataset.a); S.fi = -1; await loadMarkets(); quote(); hashSet(); render(); });
   document.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => { S.usd = +b.dataset.u; quote(); hashSet(); render(); });
   document.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { S.fi = +b.dataset.f; quote(); hashSet(); render(); });

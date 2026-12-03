@@ -8,11 +8,11 @@ a{color:var(--ac2)}main{max-width:1120px;margin:0 auto;padding:0 20px 70px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}nav .logo{font-weight:800;font-size:20px;letter-spacing:-.02em}nav .logo i{display:inline-block;width:10px;height:10px;background:var(--ac);border-radius:3px;margin-right:8px;box-shadow:0 0 14px var(--ac)}
 nav .l a{margin-left:18px;color:var(--mut);text-decoration:none;font-size:14px}nav .l a:hover{color:var(--tx)}
 .pill{display:inline-block;padding:3px 10px;border-radius:99px;font:600 12px ui-monospace,monospace;border:1px solid var(--line);color:var(--mut);white-space:nowrap}.card .pill{white-space:normal}
-header{padding:26px 0 26px}h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:0 0 16px;letter-spacing:-.035em;max-width:880px}h1 em{font-style:normal;color:var(--ac)}
-.lede{font-size:19px;color:#c3cadb;max-width:720px;margin:0}
+header{padding:6px 0 18px}h1{font-size:clamp(32px,4.6vw,50px);line-height:1.02;margin:0 0 16px;letter-spacing:-.035em;max-width:880px}h1 em{font-style:normal;color:var(--ac)}
+.lede{font-size:17px;color:#c3cadb;max-width:720px;margin:0}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 30px}.how div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#0d111a;font-size:14px;color:#c3cadb}.how b{display:block;color:var(--ac);font:600 12px ui-monospace,monospace;letter-spacing:.06em;margin-bottom:2px}
 .shell{display:grid;grid-template-columns:minmax(360px,460px) 1fr;gap:16px;align-items:start}
-.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr;margin-top:16px}
+.rcol{display:grid;gap:16px;min-width:0}.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr;margin-top:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px -30px #000}
 .mut{color:var(--mut);font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .step{font-weight:650;margin:18px 0 10px;display:flex;align-items:center;gap:10px}.step:first-child{margin-top:0}.step span{width:22px;height:22px;border-radius:50%;background:#1c2536;color:var(--ac);font:700 12px ui-monospace,monospace;display:inline-flex;align-items:center;justify-content:center}
@@ -46,10 +46,11 @@ footer{margin-top:40px;color:var(--mut);font-size:13px}
 <header>
 <h1>Put a <em>floor</em> under your crypto in one tap.</h1>
 <p class="lede">Worried about the next 24 hours? Pick how much to protect and the price you cannot stomach falling below. Floor builds the protection from real prediction markets on Solana and shows the exact cost before you tap.</p>
-<div class="how"><div><b>01 · CHOOSE</b>An amount and a floor price.</div><div><b>02 · TAP</b>One button buys the protection. No wallet setup.</div><div><b>03 · GET PAID</b>If the price ends below your floor, claim the difference.</div></div>
 </header>
 <div id="app"><div class="shell"><div class="skel"></div><div class="skel"></div></div></div>
 
+<section class="sec"><h2>Three steps</h2><div class="how"><div><b>01 · CHOOSE</b>An amount and a floor price.</div><div><b>02 · TAP</b>One button buys the protection. No wallet setup.</div><div><b>03 · GET PAID</b>If the price ends below your floor, claim the difference.</div></div>
+</section>
 <section class="sec"><h2>How a floor is built</h2>
 <p>A put option pays you when a price falls. A prediction market "will SOL be above $X tomorrow?" pays $1 if it does not. Stack those bets at many prices below your floor, in the right amounts, and the combined payout traces a put option. Floor does the sizing, checks the real cost in each market including fees and price impact, and buys all of them for you. The market-implied chances on this page come from the same live prices.</p></section>
 <section class="sec"><h2>Questions</h2>
