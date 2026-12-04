@@ -1,5 +1,5 @@
 {
- "updated": 1796415261,
+ "updated": 1796418695,
  "markets": [
   {
    "id": 251900136721626,
@@ -1679,7 +1679,7 @@
    "endTs": 1796418000,
    "createdAt": 1796329801,
    "createTx": "4Xfcz3kv7cui9j1h6E4mGme2QLYVyoeT16GcdbDTatNpKirLCnBcQfANSEWUakEJ2qpykhSAMpjKgdXyQEAZVpCh",
-   "status": "open",
+   "status": "resolved",
    "ladder": {
     "asset": "ETH",
     "expiry": 1796418000,
@@ -1694,6 +1694,50 @@
     "fairProbability": 0.9985125447315346,
     "openBps": 9900,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   },
+   "resolution": {
+    "side": "yes",
+    "median": 1536.05,
+    "spread": 0.00033202044204289636,
+    "venues": 3,
+    "evidence": [
+     {
+      "venue": "coinbase",
+      "price": 1535.56,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       1536.36,
+       1537.09,
+       1533.73,
+       1535.56
+      ]
+     },
+     {
+      "venue": "kraken",
+      "price": 1536.05,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1536.30",
+       "1536.89",
+       "1534.04",
+       "1536.05"
+      ]
+     },
+     {
+      "venue": "bitstamp",
+      "price": 1536.07,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1535.17",
+       "1536.96",
+       "1534.31",
+       "1536.07"
+      ]
+     }
+    ],
+    "rule": "median of 1m candle close ending at expiry, >=2 venues, spread<=0.5%",
+    "resolvedAt": 1796418685,
+    "tx": "22ozTTgbwZA4Lu3566uZsLFqSSjThuL4DE1D8gFbv4pvhg8Ctahssj6N4LmwsK7oYCVQKKpUuaRmhGSoYYaUyprA"
    }
   },
   {
@@ -1706,7 +1750,7 @@
    "endTs": 1796418000,
    "createdAt": 1796329801,
    "createTx": "dQ6sh4b3e2iMLxAPgCcZEqmkA2StCfrPLbFSqmFCCnhKJwF2Umi6QxZSNvg38LRCRyd3QsvKgYxKYpApvcv5kVL",
-   "status": "open",
+   "status": "resolved",
    "ladder": {
     "asset": "ETH",
     "expiry": 1796418000,
@@ -1721,6 +1765,50 @@
     "fairProbability": 0.9943522611303193,
     "openBps": 9900,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   },
+   "resolution": {
+    "side": "yes",
+    "median": 1536.05,
+    "spread": 0.00033202044204289636,
+    "venues": 3,
+    "evidence": [
+     {
+      "venue": "coinbase",
+      "price": 1535.56,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       1536.36,
+       1537.09,
+       1533.73,
+       1535.56
+      ]
+     },
+     {
+      "venue": "kraken",
+      "price": 1536.05,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1536.30",
+       "1536.89",
+       "1534.04",
+       "1536.05"
+      ]
+     },
+     {
+      "venue": "bitstamp",
+      "price": 1536.07,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1535.17",
+       "1536.96",
+       "1534.31",
+       "1536.07"
+      ]
+     }
+    ],
+    "rule": "median of 1m candle close ending at expiry, >=2 venues, spread<=0.5%",
+    "resolvedAt": 1796418687,
+    "tx": "5BEvFwN3VnEnDLsLvFo7Z4vYy6qb3NPodPzyMHrXTQeAfNjhF81pfFcey7vQoyodaKdTTckLZtsDcRdFArYCux2Y"
    }
   },
   {
@@ -1733,7 +1821,7 @@
    "endTs": 1796418000,
    "createdAt": 1796329802,
    "createTx": "4hfJddDUdCHMCFwPW5kzCiH2vYLrs61rkFyZbTyeD7mFweokaSgMmYDNnVDHeruPaqZr4XpWmXMxWBytWwq2wL4n",
-   "status": "open",
+   "status": "resolved",
    "ladder": {
     "asset": "ETH",
     "expiry": 1796418000,
@@ -1748,6 +1836,50 @@
     "fairProbability": 0.9748604975083511,
     "openBps": 9749,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   },
+   "resolution": {
+    "side": "yes",
+    "median": 1536.05,
+    "spread": 0.00033202044204289636,
+    "venues": 3,
+    "evidence": [
+     {
+      "venue": "coinbase",
+      "price": 1535.56,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       1536.36,
+       1537.09,
+       1533.73,
+       1535.56
+      ]
+     },
+     {
+      "venue": "kraken",
+      "price": 1536.05,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1536.30",
+       "1536.89",
+       "1534.04",
+       "1536.05"
+      ]
+     },
+     {
+      "venue": "bitstamp",
+      "price": 1536.07,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1535.17",
+       "1536.96",
+       "1534.31",
+       "1536.07"
+      ]
+     }
+    ],
+    "rule": "median of 1m candle close ending at expiry, >=2 venues, spread<=0.5%",
+    "resolvedAt": 1796418688,
+    "tx": "3YK5R3jTf6kLYErmPDugmSMp7CG2d5KMGnbnoGirJsyixww5P7HDmm4L8xkCennm4DqGzdA5bj5WvxJCMQ822d3j"
    }
   },
   {
@@ -1760,7 +1892,7 @@
    "endTs": 1796418000,
    "createdAt": 1796329803,
    "createTx": "62PAwKWtRuiAkWoNdgB3GpbXVBkVB445wyVhD7yDvWjq6uDvxbKx8R76YnrbhhryNuGoCLdGHfPAc9mVHTAMadin",
-   "status": "open",
+   "status": "resolved",
    "ladder": {
     "asset": "ETH",
     "expiry": 1796418000,
@@ -1775,6 +1907,50 @@
     "fairProbability": 0.9370681069835951,
     "openBps": 9371,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   },
+   "resolution": {
+    "side": "no",
+    "median": 1536.05,
+    "spread": 0.00033202044204289636,
+    "venues": 3,
+    "evidence": [
+     {
+      "venue": "coinbase",
+      "price": 1535.56,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       1536.36,
+       1537.09,
+       1533.73,
+       1535.56
+      ]
+     },
+     {
+      "venue": "kraken",
+      "price": 1536.05,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1536.30",
+       "1536.89",
+       "1534.04",
+       "1536.05"
+      ]
+     },
+     {
+      "venue": "bitstamp",
+      "price": 1536.07,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1535.17",
+       "1536.96",
+       "1534.31",
+       "1536.07"
+      ]
+     }
+    ],
+    "rule": "median of 1m candle close ending at expiry, >=2 venues, spread<=0.5%",
+    "resolvedAt": 1796418689,
+    "tx": "2X49n8LeiaRbUvYcdUQ9H5v9cG2bkRnVgWkyKuB1jTzBwTwoV8gCK471NgEk9ky1SfdDzExGASNH8xi21Wghjz6y"
    }
   },
   {
@@ -1787,7 +1963,7 @@
    "endTs": 1796418000,
    "createdAt": 1796329804,
    "createTx": "449qb73xnABRaycDTgSsWyQ4qQnqLRaDD6ih36Te1XNqTistBPt4XBC81q4pBJdNzvA4NhM2BSbgWQZ1nobeZxSS",
-   "status": "open",
+   "status": "resolved",
    "ladder": {
     "asset": "ETH",
     "expiry": 1796418000,
@@ -1802,6 +1978,50 @@
     "fairProbability": 0.833412289965132,
     "openBps": 8334,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   },
+   "resolution": {
+    "side": "no",
+    "median": 1536.05,
+    "spread": 0.00033202044204289636,
+    "venues": 3,
+    "evidence": [
+     {
+      "venue": "coinbase",
+      "price": 1535.56,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       1536.36,
+       1537.09,
+       1533.73,
+       1535.56
+      ]
+     },
+     {
+      "venue": "kraken",
+      "price": 1536.05,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1536.30",
+       "1536.89",
+       "1534.04",
+       "1536.05"
+      ]
+     },
+     {
+      "venue": "bitstamp",
+      "price": 1536.07,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1535.17",
+       "1536.96",
+       "1534.31",
+       "1536.07"
+      ]
+     }
+    ],
+    "rule": "median of 1m candle close ending at expiry, >=2 venues, spread<=0.5%",
+    "resolvedAt": 1796418690,
+    "tx": "m6fLBb5jTRP1yKcBNiY345TBMYZSUM9t6TsHE3EKHoZjuhCMLXyWFSHRftPjhpukmgdu1fmqitqL89spq7P5D1T"
    }
   },
   {
@@ -1814,7 +2034,7 @@
    "endTs": 1796418000,
    "createdAt": 1796329805,
    "createTx": "y7GTA2eZ4h6V4VAR6iVd91gfGBSMF3b4T6iEueiYJzAQsnnZ2DuAXEzXopgqUioZJmLBjPThCFGTQ5KTpXDDARx",
-   "status": "open",
+   "status": "resolved",
    "ladder": {
     "asset": "ETH",
     "expiry": 1796418000,
@@ -1829,6 +2049,50 @@
     "fairProbability": 0.7089355998158999,
     "openBps": 7089,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   },
+   "resolution": {
+    "side": "no",
+    "median": 1536.05,
+    "spread": 0.00033202044204289636,
+    "venues": 3,
+    "evidence": [
+     {
+      "venue": "coinbase",
+      "price": 1535.56,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       1536.36,
+       1537.09,
+       1533.73,
+       1535.56
+      ]
+     },
+     {
+      "venue": "kraken",
+      "price": 1536.05,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1536.30",
+       "1536.89",
+       "1534.04",
+       "1536.05"
+      ]
+     },
+     {
+      "venue": "bitstamp",
+      "price": 1536.07,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1535.17",
+       "1536.96",
+       "1534.31",
+       "1536.07"
+      ]
+     }
+    ],
+    "rule": "median of 1m candle close ending at expiry, >=2 venues, spread<=0.5%",
+    "resolvedAt": 1796418691,
+    "tx": "5xjUSL7fUX875kDcb4Mc4jhpEL82BP6Mq76Vso3Hp5VjLv1bEMCPZ3PDzmGqBtm4jxAcXSyn21hVjF61sTymygCN"
    }
   },
   {
@@ -1841,7 +2105,7 @@
    "endTs": 1796418000,
    "createdAt": 1796329806,
    "createTx": "3Rw4gTAZePMBmExcGUpgMJCS9VBy5q8WiNke1MNzsjRLxzXmgySacZG9T4BXnXYHWQoQT87WdfY1fPn2qYkhSJMF",
-   "status": "open",
+   "status": "resolved",
    "ladder": {
     "asset": "ETH",
     "expiry": 1796418000,
@@ -1856,6 +2120,50 @@
     "fairProbability": 0.49991536287412924,
     "openBps": 4999,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   },
+   "resolution": {
+    "side": "no",
+    "median": 1536.05,
+    "spread": 0.00033202044204289636,
+    "venues": 3,
+    "evidence": [
+     {
+      "venue": "coinbase",
+      "price": 1535.56,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       1536.36,
+       1537.09,
+       1533.73,
+       1535.56
+      ]
+     },
+     {
+      "venue": "kraken",
+      "price": 1536.05,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1536.30",
+       "1536.89",
+       "1534.04",
+       "1536.05"
+      ]
+     },
+     {
+      "venue": "bitstamp",
+      "price": 1536.07,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1535.17",
+       "1536.96",
+       "1534.31",
+       "1536.07"
+      ]
+     }
+    ],
+    "rule": "median of 1m candle close ending at expiry, >=2 venues, spread<=0.5%",
+    "resolvedAt": 1796418692,
+    "tx": "4hhmRcZzBv7AbtiBQtMr8Wx1XofiUhcnBRtwVAUnDbT8q8VkxF31K2CJnhVKiRZ9nndnWQxRG9eapVqBzLozysp3"
    }
   },
   {
@@ -1868,7 +2176,7 @@
    "endTs": 1796418000,
    "createdAt": 1796329811,
    "createTx": "58aLHqivwbX3ntacY4qPXTDTNRYKkMs5Bernhb5WnJ9Gu7ePNvvAqksh2oE23Xu5dkUVp7p8eHeGGPgMLq1W3gyw",
-   "status": "open",
+   "status": "resolved",
    "ladder": {
     "asset": "ETH",
     "expiry": 1796418000,
@@ -1883,6 +2191,50 @@
     "fairProbability": 0.29326766877254645,
     "openBps": 2933,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   },
+   "resolution": {
+    "side": "no",
+    "median": 1536.05,
+    "spread": 0.00033202044204289636,
+    "venues": 3,
+    "evidence": [
+     {
+      "venue": "coinbase",
+      "price": 1535.56,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       1536.36,
+       1537.09,
+       1533.73,
+       1535.56
+      ]
+     },
+     {
+      "venue": "kraken",
+      "price": 1536.05,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1536.30",
+       "1536.89",
+       "1534.04",
+       "1536.05"
+      ]
+     },
+     {
+      "venue": "bitstamp",
+      "price": 1536.07,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1535.17",
+       "1536.96",
+       "1534.31",
+       "1536.07"
+      ]
+     }
+    ],
+    "rule": "median of 1m candle close ending at expiry, >=2 venues, spread<=0.5%",
+    "resolvedAt": 1796418694,
+    "tx": "3kgeF6JPmNtp7PAtAFtBGMVm6G1gqGEiNAQ7s1iSTxNJLqriGJ9vQBxPXJgLvbmMGfJF6ErY91N22kR59t9ZbyvG"
    }
   },
   {
@@ -1895,7 +2247,7 @@
    "endTs": 1796418000,
    "createdAt": 1796329814,
    "createTx": "4p8XpGdZNnGUNLU8wmHpzixYdGMAeAN4aXLLo2FdJgtDdmnGmnCdh2VB7RtDyHcMoVfwWxrd55RpvPXqD2YnDvFN",
-   "status": "open",
+   "status": "resolved",
    "ladder": {
     "asset": "ETH",
     "expiry": 1796418000,
@@ -1910,6 +2262,50 @@
     "fairProbability": 0.1717644909601726,
     "openBps": 1718,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   },
+   "resolution": {
+    "side": "no",
+    "median": 1536.05,
+    "spread": 0.00033202044204289636,
+    "venues": 3,
+    "evidence": [
+     {
+      "venue": "coinbase",
+      "price": 1535.56,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       1536.36,
+       1537.09,
+       1533.73,
+       1535.56
+      ]
+     },
+     {
+      "venue": "kraken",
+      "price": 1536.05,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1536.30",
+       "1536.89",
+       "1534.04",
+       "1536.05"
+      ]
+     },
+     {
+      "venue": "bitstamp",
+      "price": 1536.07,
+      "candleOpen": 1796417940,
+      "ohlc": [
+       "1535.17",
+       "1536.96",
+       "1534.31",
+       "1536.07"
+      ]
+     }
+    ],
+    "rule": "median of 1m candle close ending at expiry, >=2 venues, spread<=0.5%",
+    "resolvedAt": 1796418695,
+    "tx": "3getbpSPYuSVVyrane2dEdibgr1p8YAyif5B161ULrrsRemUgh4AiuJLCPtUMgogij4Je8cj6yEwZn6isXdhmz3t"
    }
   },
   {
