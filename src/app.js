@@ -77,6 +77,11 @@ async function fund() {
   } catch (e) { return "faucet unreachable"; }
 }
 const say = (m) => { S.log.unshift(m); const el = $("#log"); if (el) el.innerHTML = S.log.slice(0, 6).map((x) => `<div>${x}</div>`).join(""); };
+function receiptHtml(r) {
+  return `<div class="rcpt"><div class="rh"><span class="ck">✓</span><div><b>Your floor is live</b><div class="mut">${esc(r.asset)} · ${money(r.usd, 0)} protected · paid ${money(r.cost)}</div></div></div>`
+    + `<table><tr><th>Floor level</th><th>Tokens</th><th>Proof</th></tr>${r.legs.map((l) => `<tr><td>${esc(r.asset)} ≤ ${px(r.asset, l.strike)}</td><td>${fmt(l.tokens, 2)}</td><td>${tx(l.sig)}</td></tr>`).join("")}</table>`
+    + `<div class="mut" style="margin-top:8px">If ${esc(r.asset)} ends below your floor at expiry, come back and claim. Each row is a real transaction on Solana devnet.</div></div>`;
+}
 const tx = (s) => `<a href="https://explorer.solana.com/tx/${s}?cluster=devnet" target="_blank" rel="noopener">view transaction</a>`;
 
 async function livePrice(a) {
@@ -209,7 +214,7 @@ function render() {
     <button id="buy" class="cta" ${S.busy || !good ? "disabled" : ""}>${S.busy ? "Buying…" : good ? "Protect " + money(S.eff, 0) + " of " + S.asset + " for " + money(S.cost) : "Not available"}</button>
     <div class="prog" id="prog"></div>
     <div class="wal">${hasFunds ? "" : "First time here? "}Floor makes a throwaway wallet in this browser and tops it up with free test money. <span class="mut">${kp.publicKey.toBase58().slice(0, 4)}…${kp.publicKey.toBase58().slice(-4)} · ${fmt(S.bal.usdc, 0)} test USDC</span></div>
-    <div id="log" class="mut"></div>
+    <div id="log" class="mut"></div>${S.rcpt ? receiptHtml(S.rcpt) : ""}
    </div>
    <div class="rcol"><div class="card viz"><div class="row"><b>Your payout at expiry</b><span class="pill">${expiryText()}</span></div>${good ? chart() : ""}</div>
    <div class="card"><b>What the crowd expects</b><p class="mut">Chance ${S.asset} lands in each band at expiry, read from the live prices of the ${S.mk.length} markets.</p>${density()}</div></div>
@@ -251,13 +256,14 @@ async function buy() {
     if (S.bal.sol < 0.02) { say("Adding devnet gas for fees…"); try { await gasUp(); } catch (e) { say("Gas tank empty or busy. Try again in a minute."); } await balances(); }
     if (S.bal.usdc < S.cost) say("Not enough test money for this size. Pick a smaller amount.");
     else {
-      let n = S.legs.length, i = 0; prog(0, n);
+      let n = S.legs.length, i = 0; prog(0, n); const got = [];
       for (const l of S.legs) {
         const m = await client.accounts.market.fetch(new PublicKey(l.m.pda));
         const q = quoteSwap(m, "usdcToNo", l.usdc);
         const s = await client.send.swap(new PublicKey(l.m.pda), "usdcToNo", l.usdc, minOutput(q, 150));
-        say(`Bought ${fmt(q.out / 1e6, 2)} tokens at ${px(S.asset, l.strike)}. ${tx(s)}`); prog(++i, n);
+        say(`Bought ${fmt(q.out / 1e6, 2)} tokens at ${px(S.asset, l.strike)}. ${tx(s)}`); prog(++i, n); got.push({ strike: l.strike, tokens: q.out / 1e6, sig: s });
       }
+      S.rcpt = { asset: S.asset, usd: S.eff, cost: S.cost, legs: got };
       say("<b>Done. Your floor is live.</b>");
     }
   } catch (e) { say("Something failed: " + esc(e.message.slice(0, 140)) + ". Nothing is lost, try again."); }
