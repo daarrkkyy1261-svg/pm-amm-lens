@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070b14"><meta property="og:title" content="Floor: put a floor under your crypto in one tap"><meta property="og:description" content="A put option built from real prediction markets on Solana. See the exact cost, tap once."><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><style>:focus-visible{outline:2px solid #9fb0ff;outline-offset:3px;border-radius:8px}button:focus-visible{outline-offset:2px}</style><title>Floor: put a floor under your crypto in one tap</title>
+<meta name="theme-color" content="#070b14"><meta property="og:title" content="Floor: put a floor under your crypto in one tap"><meta property="og:description" content="A put option built from real prediction markets on Solana. See the exact cost, tap once."><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><style>:focus-visible{outline:2px solid #9fb0ff;outline-offset:3px;border-radius:8px}button:focus-visible{outline-offset:2px}.real{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.real .card{margin:0}.real p{margin:8px 0 0}@media(max-width:800px){.real{grid-template-columns:1fr}}</style><title>Floor: put a floor under your crypto in one tap</title>
 <meta name="description" content="Floor builds a put option from real prediction markets on Solana. Pick an amount and a floor price, see the exact cost, tap once.">
 <style>
 :root{--bg:#090b10;--card:#121722;--card2:#0e121b;--line:#222a3b;--tx:#eef1f8;--mut:#8f98ad;--ac:#6df0bf;--ac2:#8ea2ff;--warn:#ffcf6b}
@@ -130,6 +130,12 @@ footer{text-align:center;padding:30px 0 10px;border-top:1px solid var(--line)}
 <path d="M20 30 H70 V58 H120 V86 H170 V114 H220 V142 H250 V170 H350" fill="none" stroke="#6df0bf" stroke-width="3" stroke-linejoin="round"/>
 <path d="M20 30 H70 V58 H120 V86 H170 V114 H220 V142 H250 V170 H20 Z" fill="url(#sg)"/>
 <text x="24" y="22">payout</text><text x="262" y="190">your floor</text><text x="150" y="70" style="fill:#8ea2ff">ideal put</text><text x="60" y="150" style="fill:#6df0bf">six markets</text></svg>
+</div></section>
+<section class="sec rv"><div class="eyebrow">What is real</div><h2>Built to be checked, not trusted</h2>
+<div class="real">
+<div class="card"><b>On-chain</b><p class="mut">Every leg is a real swap on the pm-AMM program on Solana devnet. The receipt links each transaction, and the page has no backend.</p></div>
+<div class="card"><b>Why Solana</b><p class="mut">One floor is six swaps in a single session. Low fees and fast finality make that cheap enough for a few hundred dollars of cover.</p></div>
+<div class="card"><b>Honest limits</b><p class="mut">Devnet and test money only. Settlement uses a keeper that reads three exchanges, so it is verifiable evidence, not trustless.</p></div>
 </div></section>
 <section class="sec rv"><h2>Questions</h2>
 <details><summary>Is this real money?</summary><p>No. This is a devnet prototype. Floor creates a throwaway wallet in your browser and funds it with free test tokens. Nothing here can lose or win real money.</p></details>
