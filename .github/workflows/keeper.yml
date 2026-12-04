@@ -26,7 +26,7 @@ jobs:
           if [ "$(date -u +%H)" = "06" ]; then node lab/onchain.cjs > /dev/null; fi
       - name: publish data
         run: |
-          git config user.name halflife-keeper
-          git config user.email keeper@users.noreply.github.com
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           git diff --cached --quiet || (git commit -m "keeper: update market data" && git pull --rebase && git push)
