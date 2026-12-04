@@ -41,12 +41,54 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointe
 footer{margin-top:40px;color:var(--mut);font-size:13px}
 .skel{height:260px;border-radius:18px;background:linear-gradient(90deg,#121722,#171e2c,#121722);background-size:200% 100%;animation:sh 1.4s infinite}@keyframes sh{to{background-position:-200% 0}}
 @media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.shell>*,.g2>*{min-width:0}nav .pill{display:none}h1{font-size:38px}.lede{font-size:17px}.how{margin:18px 0 20px}.g2{grid-template-columns:1fr}.how{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 36px}nav .l a:not(:last-child){display:none}.card{padding:18px}.big{font-size:26px}}
+
+/* v3 bold theme */
+:root{--bg:#06070c;--card:rgba(20,26,40,.62);--card2:rgba(8,11,18,.7);--line:rgba(255,255,255,.09)}
+body{background:radial-gradient(1100px 600px at 85% -10%,rgba(60,255,190,.16),transparent 60%),radial-gradient(900px 600px at -10% 10%,rgba(120,100,255,.18),transparent 60%),radial-gradient(800px 500px at 50% 110%,rgba(255,90,160,.10),transparent 60%),#06070c;background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0,#000 20%,transparent 75%)}
+main{position:relative;max-width:1180px}
+.card{backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(26,33,50,.72),rgba(14,18,29,.72));border:1px solid var(--line);box-shadow:0 30px 80px -40px #000,0 1px 0 rgba(255,255,255,.06) inset;border-radius:22px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:14px 0 34px}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:.95;letter-spacing:-.05em;margin:0 0 20px;max-width:none;font-weight:850}
+.hero h1 em{background:linear-gradient(95deg,#7cffd0,#5ea8ff 60%,#b79bff);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal;filter:drop-shadow(0 0 28px rgba(80,255,190,.35))}
+.hero .lede{font-size:19px;color:#c9d0e2;max-width:560px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stats span{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font:600 13px ui-monospace,monospace;color:#cfd6e8}.stats b{color:var(--ac)}
+.hv{position:relative;border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(18,24,38,.8),rgba(8,10,18,.8));padding:14px;box-shadow:0 40px 100px -40px rgba(60,255,190,.35)}
+.hv svg{width:100%;height:auto;display:block}.hv .cap{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:#8f98ad;padding:6px 6px 0}
+.hv .fl{stroke:#6df0bf;stroke-width:2;stroke-dasharray:7 6;filter:drop-shadow(0 0 6px #3dffb8)}
+.hv .pp{fill:none;stroke:url(#pg);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:dr 6s ease-in-out infinite}
+@keyframes dr{0%{stroke-dashoffset:900}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-900}}
+.hv .zone{fill:url(#zg);animation:zn 6s ease-in-out infinite;opacity:0}@keyframes zn{0%,45%{opacity:0}65%,85%{opacity:1}100%{opacity:0}}
+.hv .ball{fill:#fff;filter:drop-shadow(0 0 8px #fff)}
+.hv text{font:700 12px ui-monospace,monospace;fill:#6df0bf}.hv .t2{fill:#ffb3c8}
+.how div{background:rgba(255,255,255,.03);border-radius:16px;padding:18px}.how b{font-size:13px}
+.asset,.chip{background:rgba(255,255,255,.04);border-radius:14px}.asset b{font-size:18px;letter-spacing:-.01em}
+.on{background:linear-gradient(180deg,rgba(60,255,190,.16),rgba(60,255,190,.06))!important;box-shadow:0 0 0 1px var(--ac) inset,0 8px 30px -12px rgba(60,255,190,.6)!important}
+.big{font-size:38px}.quote{background:linear-gradient(135deg,rgba(60,255,190,.07),rgba(120,100,255,.07));border-radius:18px;border:1px solid rgba(255,255,255,.1)}
+.cta{position:relative;overflow:hidden;background:linear-gradient(100deg,#52f0b5,#5ea8ff 55%,#a98bff);background-size:200% 100%;animation:sf 6s linear infinite;border-radius:16px;padding:18px;font-size:18px;color:#04140d;box-shadow:0 16px 50px -14px rgba(80,200,255,.7)}
+@keyframes sf{0%{background-position:0 0}100%{background-position:200% 0}}.cta:active{transform:scale(.985)}
+.cta:before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sh2 3.2s infinite}@keyframes sh2{0%{left:-60%}60%,100%{left:140%}}
+.cta:disabled:before{display:none}
+.sec h2{font-size:32px;letter-spacing:-.03em}.step span{background:linear-gradient(135deg,#7cffd0,#5ea8ff);color:#04140d}
+nav .logo{font-size:22px}nav .logo i{box-shadow:0 0 16px #6df0bf}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero h1{font-size:46px}.hv{order:-1;padding:8px}.big{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.hv .pp,.hv .zone,.cta,.cta:before{animation:none}.hv .pp{stroke-dashoffset:0}.hv .zone{opacity:1}}
 </style></head><body><main>
 <nav><div class="logo"><i></i>Floor</div><div class="l"><span class="pill">Solana devnet · test money</span><a href="research.html">Research</a><a href="https://github.com/daarrkkyy1261-svg/pm-amm-lens">Code</a></div></nav>
-<header>
-<h1>Put a <em>floor</em> under your crypto in one tap.</h1>
-<p class="lede">Worried about the next 24 hours? Pick how much to protect and the price you cannot stomach falling below. Floor builds the protection from real prediction markets on Solana and shows the exact cost before you tap.</p>
-</header>
+<header class="hero"><div>
+<h1>Put a <em>floor</em> under your crypto.</h1>
+<p class="lede">Hold SOL, BTC or ETH? Pick how much to protect and the price you will not accept. Floor builds the protection from real prediction markets on Solana and shows the exact cost before you tap.</p>
+<div class="stats"><span><b>1</b> tap</span><span><b>3</b> assets</span><span><b>9</b> live markets each</span><span><b>6</b> legs per floor</span></div>
+</div>
+<div class="hv"><svg viewBox="0 0 520 300" role="img" aria-label="Price falls through your floor and Floor pays the difference">
+<defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#7cffd0"/><stop offset=".6" stop-color="#5ea8ff"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient>
+<linearGradient id="zg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6df0bf" stop-opacity=".45"/><stop offset="1" stop-color="#6df0bf" stop-opacity="0"/></linearGradient></defs>
+<path class="zone" d="M318 190 L520 190 L520 292 L318 292 Z"/>
+<line class="fl" x1="0" y1="190" x2="520" y2="190"/>
+<text x="10" y="182">YOUR FLOOR</text><text class="t2" x="390" y="40">market falls</text><text x="338" y="276">Floor pays the gap</text>
+<path id="pp" class="pp" d="M0,70 C50,60 80,30 130,70 S200,110 250,140 S320,215 380,232 S470,222 520,252"/>
+<circle class="ball" r="6"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.6;1" calcMode="linear"><mpath href="#pp"/></animateMotion></circle>
+</svg><div class="cap"><span>real prediction markets</span><span>settles on Solana</span></div></div></header>
 <div id="app"><div class="shell"><div class="skel"></div><div class="skel"></div></div></div>
 
 <section class="sec"><h2>Three steps</h2><div class="how"><div><b>01 · CHOOSE</b>An amount and a floor price.</div><div><b>02 · TAP</b>One button buys the protection. No wallet setup.</div><div><b>03 · GET PAID</b>If the price ends below your floor, claim the difference.</div></div>
