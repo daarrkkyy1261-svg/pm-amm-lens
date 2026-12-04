@@ -210,7 +210,7 @@ function render() {
     ${S.note ? `<p class="warn">${S.note}</p>` : ""}
     ${good ? `<div class="quote"><div><div class="mut">You pay</div><div class="big">${money(S.cost)}</div><div class="mut">${fmt(prem, 1)}% of ${money(S.eff, 0)}</div></div>
       <div><div class="mut">Floor pays up to</div><div class="big g">${money(reach)}</div><div class="mut">if ${S.asset} ends at ${px(S.asset, S.mk[0].strike)} or lower</div></div></div>
-      <p class="plain">${example()}</p>` : `<div class="empty">Cannot price this floor right now. Try a smaller amount or another floor.</div>`}
+      <p class="plain">${example()}</p><div class="scn"><label for="scn">Try a scenario: where does ${S.asset} end?</label><input id="scn" type="range" min="70" max="105" step="0.5" value="100" aria-label="Price at expiry as a percent of today"><div id="scnout" class="mut"></div></div>` : `<div class="empty">Cannot price this floor right now. Try a smaller amount or another floor.</div>`}
     <button id="buy" class="cta" ${S.busy || !good ? "disabled" : ""}>${S.busy ? "Buying…" : good ? "Protect " + money(S.eff, 0) + " of " + S.asset + " for " + money(S.cost) : "Not available"}</button>
     <button id="share" class="ghost" type="button">Share this floor</button>
     <div class="prog" id="prog"></div>
@@ -234,6 +234,7 @@ function render() {
   };
   S.log.length && say(S.log.shift());
   document.body.dataset.theme = S.asset;
+  const sc = $("#scn"); if (sc) { const N = S.eff / S.spot; const upd = () => { const p = +sc.value / 100, T = S.spot * p, d = (p - 1) * 100; const hold = N * (T - S.spot), pay = stripPayoff(S.legs.map((l) => ({ strike: l.strike, tokens: l.tokens })), T), net = hold + pay; const sg = (v) => (v < 0 ? "-" : "+") + money(Math.abs(v), 0); $("#scnout").innerHTML = "If " + S.asset + " ends at <b>" + px(S.asset, T) + "</b> (" + (d >= 0 ? "+" : "-") + fmt(Math.abs(d), 1) + "%): your holding " + sg(hold) + ", Floor pays <b>" + sg(pay) + "</b>, net <b>" + sg(net) + "</b>."; }; sc.oninput = upd; upd(); }
   countUp();
   positions();
 }
