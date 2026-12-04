@@ -75,9 +75,26 @@ nav .logo{font-size:22px}nav .logo i{box-shadow:0 0 16px #6df0bf}
 .rcpt{margin-top:14px;padding:16px;border-radius:16px;border:1px solid rgba(109,240,191,.4);background:linear-gradient(180deg,rgba(60,255,190,.12),rgba(60,255,190,.03));animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
 .rcpt .rh{display:flex;gap:12px;align-items:center;margin-bottom:8px}.rcpt .rh b{font-size:17px}.rcpt .ck{width:34px;height:34px;border-radius:50%;background:#6df0bf;color:#04140d;display:grid;place-items:center;font-weight:900;box-shadow:0 0 24px #3dffb8}
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
-body[data-a=BTC]{--ac:#ffc46b}body[data-a=BTC] .on{background:linear-gradient(180deg,rgba(255,180,70,.18),rgba(255,180,70,.05))!important;box-shadow:0 0 0 1px #ffc46b inset,0 8px 30px -12px rgba(255,170,60,.6)!important}body[data-a=BTC] .cta{background-image:linear-gradient(100deg,#ffc46b,#ff8f6b 55%,#ff6b9a)}
-body[data-a=ETH]{--ac:#a9b7ff}body[data-a=ETH] .on{background:linear-gradient(180deg,rgba(130,150,255,.2),rgba(130,150,255,.06))!important;box-shadow:0 0 0 1px #a9b7ff inset,0 8px 30px -12px rgba(120,140,255,.6)!important}body[data-a=ETH] .cta{background-image:linear-gradient(100deg,#a9b7ff,#7ad0ff 55%,#7cffd0)}
+body[data-theme=BTC]{--ac:#ffc46b}body[data-theme=BTC] .on{background:linear-gradient(180deg,rgba(255,180,70,.18),rgba(255,180,70,.05))!important;box-shadow:0 0 0 1px #ffc46b inset,0 8px 30px -12px rgba(255,170,60,.6)!important}body[data-theme=BTC] .cta{background-image:linear-gradient(100deg,#ffc46b,#ff8f6b 55%,#ff6b9a)}
+body[data-theme=ETH]{--ac:#a9b7ff}body[data-theme=ETH] .on{background:linear-gradient(180deg,rgba(130,150,255,.2),rgba(130,150,255,.06))!important;box-shadow:0 0 0 1px #a9b7ff inset,0 8px 30px -12px rgba(120,140,255,.6)!important}body[data-theme=ETH] .cta{background-image:linear-gradient(100deg,#a9b7ff,#7ad0ff 55%,#7cffd0)}
 .big,.g{transition:color .3s}
+
+.eyebrow{font:700 12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.s3{position:relative;padding:24px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));overflow:hidden;transition:transform .25s,border-color .25s}
+.s3:hover{transform:translateY(-4px);border-color:rgba(109,240,191,.45)}
+.s3 i{font:800 64px/1 Inter,system-ui,sans-serif;font-style:normal;background:linear-gradient(135deg,#7cffd0,#5ea8ff);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;display:block;margin-bottom:6px}
+.s3 h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}.s3 p{margin:0;color:#b9c1d4;font-size:15px}
+.under{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.under p{max-width:none}
+.stair{width:100%;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.03);padding:14px}.stair text{font:600 11px ui-monospace,monospace;fill:#8f98ad}
+details{border:1px solid var(--line)!important;border-radius:14px;padding:14px 18px!important;margin-bottom:10px;background:rgba(255,255,255,.03);transition:background .2s}details[open]{background:rgba(109,240,191,.06);border-color:rgba(109,240,191,.35)!important}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:var(--ac);transition:transform .2s}details[open] summary:after{transform:rotate(45deg)}
+footer{text-align:center;padding:30px 0 10px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;padding:14px 18px;border-radius:16px;border:0;font-weight:800;font-size:16px;color:#04140d;background:linear-gradient(100deg,#52f0b5,#5ea8ff);box-shadow:0 12px 40px -8px rgba(80,200,255,.8);text-align:center}
+@media(max-width:860px){.steps3,.under{grid-template-columns:1fr}.sticky.show{display:block}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.ghost{width:100%;margin:0 0 6px;padding:11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#cfd6e8;font-weight:600;font-size:14px;transition:.2s}.ghost:hover{border-color:rgba(109,240,191,.5);color:#fff}
 @media(prefers-reduced-motion:reduce){.hv .pp,.hv .zone,.cta,.cta:before{animation:none}.hv .pp{stroke-dashoffset:0}.hv .zone{opacity:1}}
 </style></head><body><main>
 <nav><div class="logo"><i></i>Floor</div><div class="l"><span class="pill">Solana devnet · test money</span><a href="research.html">Research</a><a href="https://github.com/daarrkkyy1261-svg/pm-amm-lens">Code</a></div></nav>
@@ -97,15 +114,36 @@ body[data-a=ETH]{--ac:#a9b7ff}body[data-a=ETH] .on{background:linear-gradient(18
 </svg><div class="cap"><span>real prediction markets</span><span>settles on Solana</span></div></div></header>
 <div id="app"><div class="shell"><div class="skel"></div><div class="skel"></div></div></div>
 
-<section class="sec"><h2>Three steps</h2><div class="how"><div><b>01 · CHOOSE</b>An amount and a floor price.</div><div><b>02 · TAP</b>One button buys the protection. No wallet setup.</div><div><b>03 · GET PAID</b>If the price ends below your floor, claim the difference.</div></div>
-</section>
-<section class="sec"><h2>How a floor is built</h2>
-<p>A put option pays you when a price falls. A prediction market "will SOL be above $X tomorrow?" pays $1 if it does not. Stack those bets at many prices below your floor, in the right amounts, and the combined payout traces a put option. Floor does the sizing, checks the real cost in each market including fees and price impact, and buys all of them for you. The market-implied chances on this page come from the same live prices.</p></section>
-<section class="sec"><h2>Questions</h2>
+<section class="sec rv"><div class="eyebrow">How it works</div><h2>Three taps from worried to covered</h2>
+<div class="steps3">
+<div class="s3"><i>1</i><h3>Choose</h3><p>Pick SOL, BTC or ETH, an amount in dollars, and the price you will not accept going below.</p></div>
+<div class="s3"><i>2</i><h3>Tap</h3><p>Floor buys a ladder of six real prediction-market positions for you. No wallet setup, no signing six times.</p></div>
+<div class="s3"><i>3</i><h3>Get paid</h3><p>If the price ends under your floor at expiry, claim the difference. If not, the small premium was the whole cost.</p></div>
+</div></section>
+<section class="sec rv"><div class="eyebrow">Under the hood</div><h2>A put option, built from bets</h2>
+<div class="under">
+<div><p>A prediction market "will SOL end above $X?" pays $1 on the other side if it does not. Stack those bets at many prices below your floor, in the right amounts, and the combined payout traces a put option. Floor does the sizing, checks the real cost including fees and price impact, and buys every leg for you.</p>
+<p class="mut">The market-implied chances on this page come from the same live prices. Nothing is simulated.</p></div>
+<svg viewBox="0 0 360 200" class="stair" role="img" aria-label="Staircase of market payouts tracing a put option"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6df0bf" stop-opacity=".5"/><stop offset="1" stop-color="#6df0bf" stop-opacity="0"/></linearGradient></defs>
+<path d="M10 170 L350 170" stroke="#2a3348"/><path d="M20 30 L250 170" stroke="#8ea2ff" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<path d="M20 30 H70 V58 H120 V86 H170 V114 H220 V142 H250 V170 H350" fill="none" stroke="#6df0bf" stroke-width="3" stroke-linejoin="round"/>
+<path d="M20 30 H70 V58 H120 V86 H170 V114 H220 V142 H250 V170 H20 Z" fill="url(#sg)"/>
+<text x="24" y="22">payout</text><text x="262" y="190">your floor</text><text x="150" y="70" style="fill:#8ea2ff">ideal put</text><text x="60" y="150" style="fill:#6df0bf">six markets</text></svg>
+</div></section>
+<section class="sec rv"><h2>Questions</h2>
 <details><summary>Is this real money?</summary><p>No. This is a devnet prototype. Floor creates a throwaway wallet in your browser and funds it with free test tokens. Nothing here can lose or win real money.</p></details>
 <details><summary>Why does the payout look like stairs?</summary><p>Each market covers one price level. Between levels the payout is a flat step. With nine levels per asset the stairs follow a perfect put option closely. The chart shows both so you can see the gap before you buy.</p></details>
 <details><summary>Who decides if the price ended below my floor?</summary><p>A keeper bot takes the median closing price from Coinbase, Kraken and Bitstamp at expiry, needs at least two to agree within 0.5%, and waits five minutes for disputes. The deployed program lets only the market creator resolve, so this is a trusted step. We say so and publish every settlement.</p></details>
 <details><summary>What is the catch?</summary><p>Basis risk between price levels, a 2% fee on each purchase, thin devnet liquidity (large sizes get scaled down automatically), and a trusted settler. A prototype, not financial advice.</p></details>
 <details><summary>Where does the research come from?</summary><p>35,442 market windows on 75 days of real prices. See <a href="research.html">the research page</a>.</p></details></section>
 <footer>Floor · built for the Solana Perps and Prediction Markets hackathon · devnet only.</footer>
-<script src="app.js"></script></main></body></html>
+<button class="sticky" id="stk" type="button"></button>
+<script>
+(function(){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add("in")})},{threshold:.12});
+function arm(){document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})}arm();
+var stk=document.getElementById("stk");
+function upd(){var b=document.getElementById("buy");if(!b){stk.classList.remove("show");return}var r=b.getBoundingClientRect(),off=r.bottom<0||r.top>innerHeight;stk.textContent=b.textContent;stk.classList.toggle("show",off&&!b.disabled)}
+stk.onclick=function(){var b=document.getElementById("buy");if(b)b.scrollIntoView({behavior:"smooth",block:"center"})};
+addEventListener("scroll",upd,{passive:true});setInterval(upd,700);
+})();
+</script><script src="app.js"></script></main></body></html>

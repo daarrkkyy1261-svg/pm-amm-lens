@@ -212,6 +212,7 @@ function render() {
       <div><div class="mut">Floor pays up to</div><div class="big g">${money(reach)}</div><div class="mut">if ${S.asset} ends at ${px(S.asset, S.mk[0].strike)} or lower</div></div></div>
       <p class="plain">${example()}</p>` : `<div class="empty">Cannot price this floor right now. Try a smaller amount or another floor.</div>`}
     <button id="buy" class="cta" ${S.busy || !good ? "disabled" : ""}>${S.busy ? "Buying…" : good ? "Protect " + money(S.eff, 0) + " of " + S.asset + " for " + money(S.cost) : "Not available"}</button>
+    <button id="share" class="ghost" type="button">Share this floor</button>
     <div class="prog" id="prog"></div>
     <div class="wal">${hasFunds ? "" : "First time here? "}Floor makes a throwaway wallet in this browser and tops it up with free test money. <span class="mut">${kp.publicKey.toBase58().slice(0, 4)}…${kp.publicKey.toBase58().slice(-4)} · ${fmt(S.bal.usdc, 0)} test USDC</span></div>
     <div id="log" class="mut"></div>${S.rcpt ? receiptHtml(S.rcpt) : ""}
@@ -227,8 +228,12 @@ function render() {
   document.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { S.fi = +b.dataset.f; quote(); hashSet(); render(); });
   $("#usd").onchange = (e) => { const v = Math.max(10, Math.min(100000, Math.round(+e.target.value) || 500)); S.usd = v; quote(); hashSet(); render(); };
   $("#buy").onclick = buy;
+  $("#share").onclick = async () => {
+    const u = location.href, t = `Floor: protect ${money(S.eff, 0)} of ${S.asset} for ${money(S.cost)}. Real prediction markets on Solana.`;
+    try { if (navigator.share) { await navigator.share({ title: "Floor", text: t, url: u }); return; } await navigator.clipboard.writeText(t + " " + u); $("#share").textContent = "Link copied"; setTimeout(() => { const b = $("#share"); if (b) b.textContent = "Share this floor"; }, 1800); } catch {}
+  };
   S.log.length && say(S.log.shift());
-  document.body.dataset.a = S.asset;
+  document.body.dataset.theme = S.asset;
   countUp();
   positions();
 }
