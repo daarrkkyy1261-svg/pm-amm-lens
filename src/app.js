@@ -194,7 +194,7 @@ function render() {
   const pct = (F) => ((1 - F / S.spot) * 100);
   const assets = S.live.map((g) => { const a = g[0].ladder.asset; return `<button class="asset${a === S.asset ? " on" : ""}" data-a="${a}"><b>${a}</b><span>${px(a, S.prices[a])}</span></button>`; }).join("");
   const usds = [100, 250, 500, 1000, 2500].map((u) => `<button class="chip${u === S.usd ? " on" : ""}" data-u="${u}">${money(u, 0)}</button>`).join("");
-  const floors = ch.map((i) => `<button class="chip${i === S.fi ? " on" : ""}" data-f="${i}"><b>${px(S.asset, S.mk[i].strike)}</b><small>−${fmt(pct(S.mk[i].strike), 1)}%</small></button>`).join("");
+  const floors = ch.map((i) => `<button class="chip${i === S.fi ? " on" : ""}" data-f="${i}"><b>${px(S.asset, S.mk[i].strike)}</b><small>−${fmt(pct(S.mk[i].strike), 1)}% · ${fmt((1 - S.mk[i].st.price) * 100, 0)}% odds</small></button>`).join("");
   const good = S.legs.length > 0;
   const prem = good ? (S.cost / S.eff) * 100 : NaN;
   const reach = good ? S.max : NaN;
