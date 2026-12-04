@@ -19,8 +19,8 @@ jobs:
       - run: node build.cjs
       - name: publish
         run: |
-          git config user.name floor-build
-          git config user.email floor@users.noreply.github.com
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           printf 'node_modules\n' > .gitignore
           git rm -r --cached -q node_modules || true
           git add -A
