@@ -205,6 +205,7 @@ function render() {
     <div class="step"><span>1</span> Pick an asset</div><div class="assets">${assets}</div>
     <div class="step"><span>2</span> How much do you want to protect?</div>
     <div class="chips">${usds}<label class="custom">$<input id="usd" type="number" min="10" max="100000" value="${S.usd}" inputmode="numeric" aria-label="Amount in dollars"></label></div>
+    <div class="hold"><label for="hold">Or: I hold</label><input id="hold" type="number" min="0" step="any" inputmode="decimal" placeholder="amount" value="${S.hold || ""}" aria-label="How many ${S.asset} you hold"><span class="mut">${S.asset}${S.hold > 0 ? " ≈ " + money(S.hold * S.spot, 0) + ", protecting all of it" : ""}</span>${S.asset === "SOL" && window.solana && window.solana.isPhantom ? '<button id="phan" class="ghost" style="width:auto;margin:0">Read my Phantom balance</button>' : ""}</div><div id="holdmsg" class="mut"></div>
     <div class="step"><span>3</span> Protect me if the price ends below…</div>
     <div class="chips">${floors || '<span class="mut">No floor available for this ladder right now.</span>'}</div>
     ${S.note ? `<p class="warn">${S.note}</p>` : ""}
@@ -223,10 +224,13 @@ function render() {
   <div class="card" style="margin-top:16px"><b>What this floor is made of</b><p class="mut">Preview of the six markets one tap will buy. Each row is a real prediction market on Solana. You hold the NO side: it pays $1 per token if the price ends at or below that level.</p>
     <table><tr><th>Market</th><th>You get</th><th>You pay</th></tr>${S.legs.map((l) => `<tr><td><a href="https://explorer.solana.com/address/${l.m.pda}?cluster=devnet" target="_blank" rel="noopener">${S.asset} ≤ ${px(S.asset, l.strike)}</a></td><td>${fmt(l.tokens, 2)} tokens</td><td>${money(l.usdc / 1e6)}</td></tr>`).join("")}</table></div>
   <div class="card" style="margin-top:16px"><b>Your floors</b><div id="pos" class="mut">Loading…</div></div>`;
-  document.querySelectorAll("[data-a]").forEach((b) => b.onclick = async () => { S.cur = S.live.find((g) => g[0].ladder.asset === b.dataset.a); S.fi = -1; await loadMarkets(); quote(); hashSet(); render(); });
-  document.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => { S.usd = +b.dataset.u; quote(); hashSet(); render(); });
+  document.querySelectorAll("[data-a]").forEach((b) => b.onclick = async () => { S.cur = S.live.find((g) => g[0].ladder.asset === b.dataset.a); S.fi = -1; S.hold = ""; await loadMarkets(); quote(); hashSet(); render(); });
+  document.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => { S.hold = ""; S.usd = +b.dataset.u; quote(); hashSet(); render(); });
   document.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { S.fi = +b.dataset.f; quote(); hashSet(); render(); });
-  $("#usd").onchange = (e) => { const v = Math.max(10, Math.min(100000, Math.round(+e.target.value) || 500)); S.usd = v; quote(); hashSet(); render(); };
+  const setHold = (v) => { S.hold = v; S.usd = Math.max(10, Math.min(100000, Math.round(v * S.spot))); quote(); hashSet(); render(); };
+  $("#hold").onchange = (e) => { const v = +e.target.value; if (!(v > 0)) { S.hold = ""; render(); return; } setHold(v); };
+  const ph = $("#phan"); if (ph) ph.onclick = async () => { const m = $("#holdmsg"); try { const r = await window.solana.connect(); const c = new Connection("https://api.mainnet-beta.solana.com"); const lam = await c.getBalance(r.publicKey); const v = Math.floor((lam / 1e9) * 100) / 100; if (v > 0) setHold(v); else m.textContent = "That wallet holds no SOL on mainnet."; } catch (e) { m.textContent = "Could not read the wallet (read-only, nothing is signed): " + String(e.message || e).slice(0, 80); } };
+  $("#usd").onchange = (e) => { S.hold = ""; const v = Math.max(10, Math.min(100000, Math.round(+e.target.value) || 500)); S.usd = v; quote(); hashSet(); render(); };
   $("#buy").onclick = buy;
   $("#share").onclick = async () => {
     const u = location.href, t = `Floor: protect ${money(S.eff, 0)} of ${S.asset} for ${money(S.cost)}. Real prediction markets on Solana.`;
