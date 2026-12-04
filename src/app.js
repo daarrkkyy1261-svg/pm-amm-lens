@@ -220,7 +220,7 @@ function render() {
    <div class="rcol"><div class="card viz"><div class="row"><b>Your payout at expiry</b><span class="pill">${expiryText()}</span></div>${good ? chart() : ""}</div>
    <div class="card"><b>What the crowd expects</b><p class="mut">Chance ${S.asset} lands in each band at expiry, read from the live prices of the ${S.mk.length} markets.</p>${density()}</div></div>
   </div>
-  <div class="card" style="margin-top:16px"><b>What you are buying</b><p class="mut">Each row is a real prediction market on Solana. You hold the NO side: it pays $1 per token if the price ends at or below that level.</p>
+  <div class="card" style="margin-top:16px"><b>What this floor is made of</b><p class="mut">Preview of the six markets one tap will buy. Each row is a real prediction market on Solana. You hold the NO side: it pays $1 per token if the price ends at or below that level.</p>
     <table><tr><th>Market</th><th>You get</th><th>You pay</th></tr>${S.legs.map((l) => `<tr><td><a href="https://explorer.solana.com/address/${l.m.pda}?cluster=devnet" target="_blank" rel="noopener">${S.asset} ≤ ${px(S.asset, l.strike)}</a></td><td>${fmt(l.tokens, 2)} tokens</td><td>${money(l.usdc / 1e6)}</td></tr>`).join("")}</table></div>
   <div class="card" style="margin-top:16px"><b>Your floors</b><div id="pos" class="mut">Loading…</div></div>`;
   document.querySelectorAll("[data-a]").forEach((b) => b.onclick = async () => { S.cur = S.live.find((g) => g[0].ladder.asset === b.dataset.a); S.fi = -1; await loadMarkets(); quote(); hashSet(); render(); });
@@ -262,7 +262,7 @@ async function positions() {
     if (b > 0) rows.push({ m, b, st: marketState(accts[i]) });
   });
   const el = $("#pos"); if (!el) return;
-  if (!rows.length) { el.innerHTML = "Nothing yet. Pick a floor above and tap the green button. It takes about 20 seconds."; return; }
+  if (!rows.length) { el.innerHTML = "No floors in this browser yet. Pick one above and tap the big button. About 20 seconds, and your open floors show up here."; return; }
   const won = rows.filter((r) => r.st.resolved && r.st.winner === "no"), open = rows.filter((r) => !r.st.resolved);
   const wonSum = won.reduce((a, r) => a + r.b, 0), maxSum = open.reduce((a, r) => a + r.b, 0);
   const summary = `<div class="psum"><div><span class="mut">Open floors</span><b>${open.length}</b></div><div><span class="mut">Pays up to</span><b class="g">${money(maxSum)}</b></div><div><span class="mut">Ready to claim</span><b>${money(wonSum)}</b></div>${won.length > 1 ? '<button id="claimall" class="ghost" style="width:auto;margin:0">Claim all</button>' : ""}</div>`;
