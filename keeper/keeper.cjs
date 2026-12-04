@@ -16,7 +16,7 @@ const DEPOSIT = 25;           // mUSDC seed liquidity per market
 const MAX_CREATE = +(process.env.MAX_CREATE || 1);
 const TARGET_OPEN = 3;
 const LADDER_STEPS = [-3, -2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1];   // strikes in units of sigma-to-expiry around spot
-const LADDER_HOURS = 24, LADDER_DEPOSIT = 60;
+const LADDER_HOURS = 24, LADDER_DEPOSIT = 100;
 const now = () => Math.floor(Date.now() / 1000);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
