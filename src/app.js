@@ -228,7 +228,21 @@ function render() {
   $("#usd").onchange = (e) => { const v = Math.max(10, Math.min(100000, Math.round(+e.target.value) || 500)); S.usd = v; quote(); hashSet(); render(); };
   $("#buy").onclick = buy;
   S.log.length && say(S.log.shift());
+  document.body.dataset.a = S.asset;
+  countUp();
   positions();
+}
+// Numbers in the quote tick up from the last value shown, so a change in size or floor is easy to notice.
+const lastBig = {};
+function countUp() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".big").forEach((el, i) => {
+    const to = parseFloat(el.textContent.replace(/[^0-9.\-]/g, "")); if (!Number.isFinite(to)) return;
+    const from = Number.isFinite(lastBig[i]) ? lastBig[i] : 0; lastBig[i] = to; if (from === to) return;
+    const t0 = performance.now(), d = 450;
+    const step = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e; el.textContent = "$" + fmt(v, 2); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
 }
 
 async function positions() {
