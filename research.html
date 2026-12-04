@@ -17,8 +17,14 @@ code,pre{font:13px ui-monospace,monospace}pre{background:#0f121a;border:1px soli
 .mkt{display:grid;gap:8px}.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .note{border-left:3px solid var(--warn);padding:6px 14px;color:#d8cfae;background:#1a1810;border-radius:0 8px 8px 0;font-size:14px}
 footer{color:var(--mut);font-size:14px;margin-top:60px}svg text{fill:#aab3c7;font:12px ui-monospace,monospace}
+
+:root{--bg:#06070c;--card:rgba(20,26,40,.62);--line:rgba(255,255,255,.09)}
+body{background:radial-gradient(1100px 600px at 85% -10%,rgba(60,255,190,.14),transparent 60%),radial-gradient(900px 600px at -10% 10%,rgba(120,100,255,.16),transparent 60%),#06070c!important;background-attachment:fixed}
+h1{letter-spacing:-.045em}h1 em{background:linear-gradient(95deg,#7cffd0,#5ea8ff 60%,#b79bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card,section>div{backdrop-filter:blur(12px)}
+.card{background:linear-gradient(180deg,rgba(26,33,50,.72),rgba(14,18,29,.72))!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:0 30px 80px -40px #000}
 </style></head><body><main>
-<header><div class="tag">Perps &amp; Prediction Markets hackathon · Solana devnet</div>
+<div style="max-width:1040px;margin:0 auto;padding:18px 20px 0"><a href="./" style="color:#7cf0c4;text-decoration:none;font-weight:700">&larr; Back to Floor</a></div><header><div class="tag">Perps &amp; Prediction Markets hackathon · Solana devnet</div>
 <h1>Halflife.<br><em>Does pm-AMM really cost LPs half?</em></h1>
 <p class="lede">pm-AMM is Paradigm's prediction-market AMM. Its promise: liquidity decays as √(time left), so LPs lose a <b>uniform</b> amount over the life of a market, about half their deposit. Halflife tests that promise on 35,442 real market windows, runs live markets on the deployed Solana program, and settles them from three independent exchanges with a receipt anyone can re-check.</p></header>
 
