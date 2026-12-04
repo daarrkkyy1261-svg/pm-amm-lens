@@ -287,7 +287,7 @@ async function buy() {
         say(`Bought ${fmt(q.out / 1e6, 2)} tokens at ${px(S.asset, l.strike)}. ${tx(s)}`); prog(++i, n); got.push({ strike: l.strike, tokens: q.out / 1e6, sig: s });
       }
       S.rcpt = { asset: S.asset, usd: S.eff, cost: S.cost, legs: got };
-      say("<b>Done. Your floor is live.</b>");
+      S.log = []; { const el = $("#log"); if (el) el.innerHTML = ""; }
     }
   } catch (e) { say("Something failed: " + esc(e.message.slice(0, 140)) + ". Nothing is lost, try again."); }
   S.busy = false; await balances(); await loadMarkets(); quote(); render();
