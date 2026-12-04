@@ -215,7 +215,7 @@ function render() {
     <button id="share" class="ghost" type="button">Share this floor</button>
     <div class="prog" id="prog"></div>
     <div class="wal">${hasFunds ? "" : "First time here? "}Floor makes a throwaway wallet in this browser and tops it up with free test money. <span class="mut">${kp.publicKey.toBase58().slice(0, 4)}…${kp.publicKey.toBase58().slice(-4)} · ${fmt(S.bal.usdc, 0)} test USDC</span></div>
-    <div id="log" class="mut"></div>${S.rcpt ? receiptHtml(S.rcpt) : ""}
+    <div id="log" class="mut" role="status" aria-live="polite"></div>${S.rcpt ? receiptHtml(S.rcpt) : ""}
    </div>
    <div class="rcol"><div class="card viz"><div class="row"><b>Your payout at expiry</b><span class="pill">${expiryText()}</span></div>${good ? chart() : ""}</div>
    <div class="card"><b>What the crowd expects</b><p class="mut">Chance ${S.asset} lands in each band at expiry, read from the live prices of the ${S.mk.length} markets.</p>${density()}</div></div>

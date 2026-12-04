@@ -33,7 +33,7 @@ Message: ${r}.
     <button id="share" class="ghost" type="button">Share this floor</button>
     <div class="prog" id="prog"></div>
     <div class="wal">${c?"":"First time here? "}Floor makes a throwaway wallet in this browser and tops it up with free test money. <span class="mut">${Jn.publicKey.toBase58().slice(0,4)}\u2026${Jn.publicKey.toBase58().slice(-4)} \xB7 ${wr(z.bal.usdc,0)} test USDC</span></div>
-    <div id="log" class="mut"></div>${z.rcpt?y8(z.rcpt):""}
+    <div id="log" class="mut" role="status" aria-live="polite"></div>${z.rcpt?y8(z.rcpt):""}
    </div>
    <div class="rcol"><div class="card viz"><div class="row"><b>Your payout at expiry</b><span class="pill">${O8()}</span></div>${o?b8():""}</div>
    <div class="card"><b>What the crowd expects</b><p class="mut">Chance ${z.asset} lands in each band at expiry, read from the live prices of the ${z.mk.length} markets.</p>${w8()}</div></div>
