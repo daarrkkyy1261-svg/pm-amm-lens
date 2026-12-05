@@ -256,6 +256,8 @@ function countUp() {
   });
 }
 
+let paid = 0;
+const paidBar = () => paid > 0 ? `<div class="psum"><div><span class="mut">Paid out to your wallet</span><b class="g">${money(paid)}</b></div></div>` : "";
 async function positions() {
   const ms = S.groups.slice(0, 4).flat();
   const accts = await client.accounts.market.fetchMultiple(ms.map((m) => new PublicKey(m.pda))).catch(() => []);
@@ -268,13 +270,13 @@ async function positions() {
     if (b > 0) rows.push({ m, b, st: marketState(accts[i]) });
   });
   const el = $("#pos"); if (!el) return;
-  if (!rows.length) { el.innerHTML = "No floors in this browser yet. Pick one above and tap the big button. About 20 seconds, and your open floors show up here."; return; }
+  if (!rows.length) { el.innerHTML = paid > 0 ? paidBar() + "Every winning floor is claimed. Tap the big button above to open a new one." : "No floors in this browser yet. Pick one above and tap the big button. About 20 seconds, and your open floors show up here."; return; }
   const won = rows.filter((r) => r.st.resolved && r.st.winner === "no"), open = rows.filter((r) => !r.st.resolved);
   const wonSum = won.reduce((a, r) => a + r.b, 0), maxSum = open.reduce((a, r) => a + r.b, 0);
   const summary = `<div class="psum"><div><span class="mut">Open floors</span><b>${open.length}</b></div><div><span class="mut">Pays up to</span><b class="g">${money(maxSum)}</b></div><div><span class="mut">Ready to claim</span><b>${money(wonSum)}</b></div>${won.length > 1 ? '<button id="claimall" class="ghost" style="width:auto;margin:0">Claim all</button>' : ""}</div>`;
-  el.innerHTML = summary + `<table><tr><th>Market</th><th>Tokens</th><th>Status</th><th></th></tr>${rows.map((r, i) => `<tr><td>${esc(r.m.asset)} ≤ ${px(r.m.asset, r.m.strike)}</td><td>${fmt(r.b, 2)}</td><td>${r.st.resolved ? (r.st.winner === "no" ? "Won " + money(r.b) : "Ended above, expired") : r.st.expired ? "Settling…" : "Open"}</td><td>${r.st.resolved && r.st.winner === "no" ? `<button data-c="${i}">Claim</button>` : ""}</td></tr>`).join("")}</table>`;
-  const ca = $("#claimall"); if (ca) ca.onclick = async () => { ca.disabled = true; await ensureGas(); for (const r of won) { try { const sg = await client.send.claimWinnings(new PublicKey(r.m.pda)); say("Claimed " + money(r.b) + ". " + tx(sg)); } catch (e) { say("Claim failed: " + esc(e.message.slice(0, 120))); } } positions(); };
-  document.querySelectorAll("[data-c]").forEach((b) => b.onclick = async () => { b.disabled = true; try { await ensureGas(); const s = await client.send.claimWinnings(new PublicKey(rows[+b.dataset.c].m.pda)); say("Claimed. " + tx(s)); } catch (e) { say("Claim failed: " + esc(e.message.slice(0, 120))); b.disabled = false; } });
+  el.innerHTML = paidBar() + summary + `<table><tr><th>Market</th><th>Tokens</th><th>Status</th><th></th></tr>${rows.map((r, i) => `<tr><td>${esc(r.m.asset)} ≤ ${px(r.m.asset, r.m.strike)}</td><td>${fmt(r.b, 2)}</td><td>${r.st.resolved ? (r.st.winner === "no" ? "Won " + money(r.b) : "Ended above, expired") : r.st.expired ? "Settling…" : "Open"}</td><td>${r.st.resolved && r.st.winner === "no" ? `<button data-c="${i}" class="ghost" style="width:auto;margin:0;padding:8px 18px">Claim</button>` : ""}</td></tr>`).join("")}</table>`;
+  const ca = $("#claimall"); if (ca) ca.onclick = async () => { ca.disabled = true; await ensureGas(); for (const r of won) { try { const sg = await client.send.claimWinnings(new PublicKey(r.m.pda)); paid += r.b; say("Claimed " + money(r.b) + ". " + tx(sg)); } catch (e) { say("Claim failed: " + esc(e.message.slice(0, 120))); } } positions(); };
+  document.querySelectorAll("[data-c]").forEach((b) => b.onclick = async () => { b.disabled = true; try { await ensureGas(); const s = await client.send.claimWinnings(new PublicKey(rows[+b.dataset.c].m.pda)); paid += rows[+b.dataset.c].b; positions(); say("Claimed. " + tx(s)); } catch (e) { say("Claim failed: " + esc(e.message.slice(0, 120))); b.disabled = false; } });
 }
 
 async function buy() {
