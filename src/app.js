@@ -285,7 +285,7 @@ async function buy() {
   try {
     if (S.bal.usdc < S.cost + 1) { say("Getting free test money…"); const e = await fund(); if (e) say("Test-money faucet said: " + esc(e)); await balances(); }
     if (S.bal.sol < 0.02) { say("Adding devnet gas for fees…"); try { await gasUp(); } catch (e) { say("Gas tank empty or busy. Try again in a minute."); } await balances(); }
-    if (S.bal.usdc < S.cost) say("Not enough test money for this size. Pick a smaller amount.");
+    if (S.bal.usdc < S.cost) say(S.bal.usdc < 1 ? "Could not reach the test-money faucet right now. Nothing was spent. Try again in a minute." : "Not enough test money for this size. Pick a smaller amount.");
     else {
       let n = S.legs.length, i = 0; prog(0, n); const got = [];
       for (const l of S.legs) {
