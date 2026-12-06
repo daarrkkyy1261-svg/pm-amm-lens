@@ -90,6 +90,16 @@ async function livePrice(a) {
   return null;
 }
 
+function track() {
+  const past = (S.groups || []).filter((g) => g.every((m) => m.status === "resolved" && m.resolution)).slice(0, 6);
+  if (!past.length) return "";
+  const rows = past.map((g) => {
+    const a = g[0].ladder.asset, n = g.length, paid = g.filter((m) => m.resolution.side === "no").length;
+    const d = new Date(g[0].ladder.expiry * 1000).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    return `<tr><td>${a}</td><td>${d}</td><td>${paid ? `${paid} of ${n} floors paid out (price fell)` : `Ended above all ${n} floors (nothing paid, you only lose the premium)`}</td></tr>`;
+  }).join("");
+  return `<div class="card" style="margin-top:16px"><b>Track record</b><p class="mut">Every past ladder, settled from real prices. Floors that end above the price are the premium you pay for protection.</p><table><tr><th>Asset</th><th>Expired</th><th>Result</th></tr>${rows}</table></div>`;
+}
 async function load() {
   const data = await (await fetch("data/markets.json?" + Date.now())).json();
   const now = Date.now() / 1000;
@@ -224,7 +234,7 @@ function render() {
   </div>
   <div class="card" style="margin-top:16px"><b>What this floor is made of</b><p class="mut">Preview of the six markets one tap will buy. Each row is a real prediction market on Solana. You hold the NO side: it pays $1 per token if the price ends at or below that level.</p>
     <table><tr><th>Market</th><th>You get</th><th>You pay</th></tr>${S.legs.map((l) => `<tr><td><a href="https://explorer.solana.com/address/${l.m.pda}?cluster=devnet" target="_blank" rel="noopener">${S.asset} ≤ ${px(S.asset, l.strike)}</a></td><td>${fmt(l.tokens, 2)} tokens</td><td>${money(l.usdc / 1e6)}</td></tr>`).join("")}</table></div>
-  <div class="card" style="margin-top:16px"><b>Your floors</b><div id="pos" class="mut">Loading…</div></div>`;
+  <div class="card" style="margin-top:16px"><b>Your floors</b><div id="pos" class="mut">Loading…</div></div>${track()}`;
   document.querySelectorAll("[data-a]").forEach((b) => b.onclick = async () => { S.cur = S.live.find((g) => g[0].ladder.asset === b.dataset.a); S.fi = -1; S.hold = ""; await loadMarkets(); quote(); hashSet(); render(); });
   document.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => { S.hold = ""; S.usd = +b.dataset.u; quote(); hashSet(); render(); });
   document.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { S.fi = +b.dataset.f; quote(); hashSet(); render(); });
