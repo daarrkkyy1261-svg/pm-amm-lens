@@ -389,7 +389,7 @@ async function buy() {
   try {
     if (!(await load())) { $("#app").innerHTML = '<div class="card empty">No floors are open right now. A new set opens every day. Check back in a few minutes.</div>'; return; }
     const h = hashGet();
-    S.cur = S.live.find((g) => g[0].ladder.asset === h.asset) || S.live[0];
+    S.cur = S.live.find((g) => g[0].ladder.asset === h.asset) || S.live.find((g) => g[0].ladder.asset === "BTC") || S.live[0];
     if (+h.usd > 0) S.usd = +h.usd; if (h.f != null && h.f !== "") S.fi = +h.f;
     await loadMarkets(); await balances(); quote(); render();
     if (location.hash.includes("autobuy")) setTimeout(() => $("#buy").click(), 500);
