@@ -114,17 +114,21 @@ async function tankFund() {
     const src = getAssociatedTokenAddressSync(USDC, tank.publicKey);
     const bal = Number((await conn.getTokenAccountBalance(src)).value.uiAmount || 0);
     const mine = (await conn.getTokenAccountBalance(ata).then((x) => Number(x.value.uiAmount || 0)).catch(() => 0));
-    if (bal < 30 || mine >= 5) return false;
-    const t = new Transaction().add(createAssociatedTokenAccountIdempotentInstruction(tank.publicKey, ata, kp.publicKey, USDC), createTransferInstruction(src, ata, tank.publicKey, 20_000_000));
+    const need = Math.min(80, Math.max(20, Math.ceil((S.cost || 0) * 1.3 + 3)));
+    if (bal < need + 10 || mine >= (S.cost || 0) + 1) return false;
+    const t = new Transaction().add(createAssociatedTokenAccountIdempotentInstruction(tank.publicKey, ata, kp.publicKey, USDC), createTransferInstruction(src, ata, tank.publicKey, need * 1_000_000));
     await sendAndConfirmTransaction(conn, t, [tank]);
     return true;
   } catch { return false; }
 }
 const say = (m) => { S.log.unshift(m); const el = $("#log"); if (el) el.innerHTML = S.log.slice(0, 6).map((x) => `<div>${x}</div>`).join(""); };
+function expLine(t) {
+  try { const d = new Date(t * 1000); return d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" }) + " (" + d.toUTCString().slice(17, 22) + " UTC)"; } catch { return ""; }
+}
 function receiptHtml(r) {
   return `<div class="rcpt"><div class="rh"><span class="ck">✓</span><div><b>Your floor is live</b><div class="mut">${esc(r.asset)} · ${money(r.usd, 0)} protected · paid ${money(r.cost)}</div></div></div>`
     + `<table><tr><th>Floor level</th><th>Tokens</th><th>Proof</th></tr>${r.legs.map((l) => `<tr><td>${esc(r.asset)} ≤ ${px(r.asset, l.strike)}</td><td>${fmt(l.tokens, 2)}</td><td>${tx(l.sig)}</td></tr>`).join("")}</table>`
-    + `<div class="mut" style="margin-top:8px">If ${esc(r.asset)} ends below your floor at expiry, come back and claim. Each row is a real transaction on Solana devnet.</div></div>`;
+    + `<div class="mut" style="margin-top:8px">${r.legs.length ? `If ${esc(r.asset)} ends at or below ${px(r.asset, Math.min(...r.legs.map((l) => l.strike)))}, it pays you back up to ${money(r.legs.reduce((a, l) => a + l.tokens, 0))}. ` : ""}${r.exp ? `Expires ${expLine(r.exp)}. ` : ""}If ${esc(r.asset)} ends below your floor at expiry, come back after it settles (shortly after expiry) and claim. Each row is a real transaction on Solana devnet.</div></div>`;
 }
 const tx = (s) => `<a href="https://explorer.solana.com/tx/${s}?cluster=devnet" target="_blank" rel="noopener">view transaction</a>`;
 
@@ -374,7 +378,7 @@ async function buy() {
         const s = await client.send.swap(new PublicKey(l.m.pda), "usdcToNo", l.usdc, minOutput(q, 150));
         say(`Bought ${fmt(q.out / 1e6, 2)} tokens at ${px(S.asset, l.strike)}. ${tx(s)}`); prog(++i, n); got.push({ strike: l.strike, tokens: q.out / 1e6, sig: s });
       }
-      S.rcpt = { asset: S.asset, usd: S.eff, cost: S.cost, legs: got };
+      S.rcpt = { asset: S.asset, usd: S.eff, cost: S.cost, legs: got, exp: (S.cur && S.cur[0] && S.cur[0].ladder && S.cur[0].ladder.expiry) || 0 };
       S.log = []; { const el = $("#log"); if (el) el.innerHTML = ""; }
     }
   } catch (e) { say(EXT ? extError(e) : "Something failed: " + esc(e.message.slice(0, 140)) + ". Nothing is lost, try again."); }
