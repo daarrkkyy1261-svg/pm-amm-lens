@@ -210,6 +210,7 @@ function render() {
   const prem = good ? (S.cost / S.eff) * 100 : NaN;
   const reach = good ? S.max : NaN;
   const hasFunds = S.bal.usdc >= S.cost;
+  { const na = $("#nAssets"), hq = $("#holdQ"); if (na) na.textContent = String(S.live.length); if (hq) { const L = S.live.map((g) => g[0].ladder.asset); hq.textContent = "Hold " + (L.length > 1 ? L.slice(0, -1).join(", ") + " or " + L[L.length - 1] : L.join("")) + "?"; } }
   $("#app").innerHTML = `
   <div class="shell">
    <div class="card build">
