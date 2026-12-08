@@ -5,7 +5,7 @@ import { getAssociatedTokenAddressSync, createAssociatedTokenAccountIdempotentIn
 import { PmAmmClient } from "@pm-amm/sdk";
 import bs58 from "bs58";
 import gas from "./gas.json";
-import { SystemProgram, Transaction, sendAndConfirmTransaction } from "@solana/web3.js";
+import { SystemProgram, Transaction, VersionedTransaction, sendAndConfirmTransaction } from "@solana/web3.js";
 import { marketState, quoteSwap, minOutput } from "./pm.js";
 import { putWeights, idealPut, stripPayoff, impliedDensity } from "./hedge.js";
 
@@ -42,8 +42,39 @@ function burner() {
   if (s) try { return Keypair.fromSecretKey(bs58.decode(s)); } catch {}
   const k = Keypair.generate(); localStorage.setItem(KEY, bs58.encode(k.secretKey)); return k;
 }
-const kp = burner();
-const wallet = {
+const EXTKEY = "floor-ext", EXTNAME = "floor-ext-name";
+const EXT = (() => { try { const k = localStorage.getItem(EXTKEY); return k ? new PublicKey(k) : null; } catch { return null; } })();
+const stdFound = [];
+try {
+  const api = { register: (...w) => { stdFound.push(...w); return () => {}; } };
+  window.addEventListener("wallet-standard:register-wallet", (e) => { try { e.detail(api); } catch {} });
+  window.dispatchEvent(new CustomEvent("wallet-standard:app-ready", { detail: api }));
+} catch {}
+const solWallets = () => stdFound.filter((w) => w.features && w.features["standard:connect"] && w.features["solana:signTransaction"] && (w.chains || []).some((c) => String(c).startsWith("solana:")));
+const kp = EXT ? { publicKey: EXT } : burner();
+async function extAccount() {
+  const name = localStorage.getItem(EXTNAME);
+  let w = null;
+  for (let i = 0; i < 20 && !w; i++) { w = solWallets().find((x) => x.name === name); if (!w) await new Promise((r) => setTimeout(r, 150)); }
+  if (!w) throw new Error("wallet not found. Open your wallet extension and reload");
+  const accs = w.accounts && w.accounts.length ? w.accounts : (await w.features["standard:connect"].connect({ silent: true })).accounts;
+  const a = (accs || []).find((x) => x.address === EXT.toBase58());
+  if (!a) throw new Error("wallet is on a different account. Switch it back or use the built-in wallet");
+  return { w, a };
+}
+async function extSign(t) {
+  const { w, a } = await extAccount();
+  const legacy = !!t.serializeMessage;
+  const bytes = legacy ? t.serialize({ requireAllSignatures: false, verifySignatures: false }) : t.serialize();
+  const out = await w.features["solana:signTransaction"].signTransaction({ account: a, transaction: bytes, chain: "solana:devnet" });
+  const sb = out[0].signedTransaction;
+  return legacy ? Transaction.from(sb) : VersionedTransaction.deserialize(sb);
+}
+const wallet = EXT ? {
+  publicKey: EXT,
+  signTransaction: extSign,
+  signAllTransactions: async (ts) => { const r = []; for (const t of ts) r.push(await extSign(t)); return r; },
+} : {
   publicKey: kp.publicKey, payer: kp,
   signTransaction: async (t) => { t.partialSign ? t.partialSign(kp) : t.sign([kp]); return t; },
   signAllTransactions: async (ts) => ts.map((t) => { t.partialSign ? t.partialSign(kp) : t.sign([kp]); return t; }),
@@ -239,7 +270,7 @@ function render() {
     <button id="buy" class="cta" ${S.busy || !good ? "disabled" : ""}>${S.busy ? "Buying…" : good ? "Protect " + money(S.eff, 0) + " of " + S.asset + " for " + money(S.cost) : "Not available"}</button>
     <button id="share" class="ghost" type="button">Share this floor</button>
     <div class="prog" id="prog"></div>
-    <div class="wal">${hasFunds ? "" : "First time here? "}Floor makes a throwaway wallet in this browser and tops it up with free test money. <span class="mut">${kp.publicKey.toBase58().slice(0, 4)}…${kp.publicKey.toBase58().slice(-4)} · ${fmt(S.bal.usdc, 0)} test USDC</span></div>
+    <div class="wal">${walPanel()}</div>
     <div id="log" class="mut" role="status" aria-live="polite"></div>${S.rcpt ? receiptHtml(S.rcpt) : ""}
    </div>
    <div class="rcol"><div class="card viz"><div class="row"><b>Your payout at expiry</b><span class="pill">${expiryText()}</span></div>${good ? chart() : ""}</div>
@@ -302,6 +333,33 @@ async function positions() {
   document.querySelectorAll("[data-c]").forEach((b) => b.onclick = async () => { b.disabled = true; try { await ensureGas(); const s = await client.send.claimWinnings(new PublicKey(rows[+b.dataset.c].m.pda)); paid += rows[+b.dataset.c].b; positions(); say("Claimed. " + tx(s)); } catch (e) { say("Claim failed: " + esc(e.message.slice(0, 120))); b.disabled = false; } });
 }
 
+
+const shortA = (k) => k.toBase58().slice(0, 4) + "…" + k.toBase58().slice(-4);
+function walPanel() {
+  const bal = `<span class="mut">${shortA(kp.publicKey)} · ${fmt(S.bal.usdc, 0)} test USDC · ${fmt(S.bal.sol, 2)} devnet SOL</span>`;
+  if (EXT) return `<b>Your wallet: ${esc(localStorage.getItem(EXTNAME) || "connected")}</b> ${bal}<div class="mut">Every buy and claim asks your wallet to approve. Keep it on devnet. If it is short on devnet SOL or test USDC, Floor sends a small amount first.</div><button id="usebuiltin" class="ghost" type="button" style="width:auto;margin:6px 0 0">Switch back to the built-in test wallet</button>`;
+  const ws = solWallets();
+  const btns = ws.length ? ws.map((w, i) => `<button class="ghost extc" data-w="${i}" type="button" style="width:auto;margin:6px 6px 0 0">Connect ${esc(w.name)}</button>`).join("") : `<div class="mut">No Solana wallet detected in this browser. Install Phantom, Solflare or Backpack to use Option 2.</div>`;
+  return `<div><b>Option 1, active: built-in test wallet.</b> One tap, nothing to install. ${(S.bal.usdc >= 1 ? "" : "First time here? ")}Floor makes a throwaway wallet in this browser and tops it up with free test money. ${bal}</div><div style="margin-top:8px"><b>Option 2: use your own wallet.</b> <span class="mut">Phantom, Solflare or Backpack, set to devnet. You approve every transaction. Floor sends 0.03 devnet SOL and 20 test USDC if you have none.</span><div id="extmsg" class="mut"></div>${btns}</div>`;
+}
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest && e.target.closest(".extc,#usebuiltin"); if (!t) return;
+  if (t.id === "usebuiltin") { localStorage.removeItem(EXTKEY); localStorage.removeItem(EXTNAME); location.reload(); return; }
+  const m = $("#extmsg"); const w = solWallets()[+t.dataset.w];
+  try {
+    if (m) m.textContent = "Waiting for your wallet to approve the connection…";
+    const r = await w.features["standard:connect"].connect();
+    const a = (r.accounts || []).find((x) => (x.chains || []).some((c) => String(c).startsWith("solana:")) || true);
+    if (!a) throw new Error("no account returned");
+    localStorage.setItem(EXTKEY, new PublicKey(a.address).toBase58()); localStorage.setItem(EXTNAME, w.name); location.reload();
+  } catch (err) { if (m) m.textContent = "Could not connect: " + String(err.message || err).slice(0, 100) + ". You can keep using the built-in wallet."; }
+});
+function extError(e) {
+  const m = String((e && e.message) || e);
+  if (/reject|denied|declin|cancel|user/i.test(m)) return "You declined the request in your wallet. Nothing was spent.";
+  if (/insufficient|debit|AccountNotFound|0x1\b|fee/i.test(m)) return "Your wallet could not pay. It needs devnet SOL for fees and test USDC. Set the wallet to devnet, or switch back to the built-in test wallet.";
+  return "Your wallet could not complete this (" + esc(m.slice(0, 100)) + "). Check the wallet is set to devnet, or switch back to the built-in test wallet.";
+}
 async function buy() {
   S.busy = true; render(); await balances();
   const prog = (i, n) => { const el = $("#prog"); if (el) el.innerHTML = `<div class="pb"><b style="width:${(i / n) * 100}%"></b></div><div class="mut">Step ${Math.min(i + 1, n)} of ${n}</div>`; };
@@ -320,7 +378,7 @@ async function buy() {
       S.rcpt = { asset: S.asset, usd: S.eff, cost: S.cost, legs: got };
       S.log = []; { const el = $("#log"); if (el) el.innerHTML = ""; }
     }
-  } catch (e) { say("Something failed: " + esc(e.message.slice(0, 140)) + ". Nothing is lost, try again."); }
+  } catch (e) { say(EXT ? extError(e) : "Something failed: " + esc(e.message.slice(0, 140)) + ". Nothing is lost, try again."); }
   S.busy = false; await balances(); await loadMarkets(); quote(); render();
 }
 
