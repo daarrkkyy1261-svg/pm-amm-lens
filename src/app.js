@@ -43,7 +43,7 @@ function burner() {
   const k = Keypair.generate(); localStorage.setItem(KEY, bs58.encode(k.secretKey)); return k;
 }
 const EXTKEY = "floor-ext", EXTNAME = "floor-ext-name";
-const EXT = (() => { try { const k = localStorage.getItem(EXTKEY); return k ? new PublicKey(k) : null; } catch { return null; } })();
+const EXT = null; try { localStorage.removeItem(EXTKEY); localStorage.removeItem(EXTNAME); } catch {}
 const stdFound = [];
 try {
   const api = { register: (...w) => { stdFound.push(...w); return () => {}; } };
@@ -260,7 +260,7 @@ function render() {
     <div class="step"><span>1</span> Pick an asset</div><div class="assets">${assets}</div>
     <div class="step"><span>2</span> How much do you want to protect?</div>
     <div class="chips">${usds}<label class="custom">$<input id="usd" type="number" min="10" max="100000" value="${S.usd}" inputmode="numeric" aria-label="Amount in dollars"></label></div>
-    <div class="hold"><label for="hold">Or: I hold</label><input id="hold" type="number" min="0" step="any" inputmode="decimal" placeholder="amount" value="${S.hold || ""}" aria-label="How many ${S.asset} you hold"><span class="mut">${S.asset}${S.hold > 0 ? " ≈ " + money(S.hold * S.spot, 0) + ", protecting all of it" : ""}</span>${S.asset === "SOL" && window.solana && window.solana.isPhantom ? '<button id="phan" class="ghost" style="width:auto;margin:0">Read my Phantom balance</button>' : ""}</div><div id="holdmsg" class="mut"></div>
+    <div class="hold"><label for="hold">Or: I hold</label><input id="hold" type="number" min="0" step="any" inputmode="decimal" placeholder="amount" value="${S.hold || ""}" aria-label="How many ${S.asset} you hold"><span class="mut">${S.asset}${S.hold > 0 ? " ≈ " + money(S.hold * S.spot, 0) + ", protecting all of it" : ""}</span></div><div id="holdmsg" class="mut"></div>
     <div class="step"><span>3</span> Protect me if the price ends below…</div>
     <div class="chips">${floors || '<span class="mut">No floor available for this ladder right now.</span>'}</div>
     ${S.note ? `<p class="warn">${S.note}</p>` : ""}
@@ -338,9 +338,7 @@ const shortA = (k) => k.toBase58().slice(0, 4) + "…" + k.toBase58().slice(-4);
 function walPanel() {
   const bal = `<span class="mut">${shortA(kp.publicKey)} · ${fmt(S.bal.usdc, 0)} test USDC · ${fmt(S.bal.sol, 2)} devnet SOL</span>`;
   if (EXT) return `<b>Your wallet: ${esc(localStorage.getItem(EXTNAME) || "connected")}</b> ${bal}<div class="mut">Every buy and claim asks your wallet to approve. Keep it on devnet. If it is short on devnet SOL or test USDC, Floor sends a small amount first.</div><button id="usebuiltin" class="ghost" type="button" style="width:auto;margin:6px 0 0">Switch back to the built-in test wallet</button>`;
-  const ws = solWallets();
-  const btns = ws.length ? ws.map((w, i) => `<button class="ghost extc" data-w="${i}" type="button" style="width:auto;margin:6px 6px 0 0">Connect ${esc(w.name)}</button>`).join("") : `<div class="mut">No Solana wallet detected in this browser. Install Phantom, Solflare or Backpack to use Option 2.</div>`;
-  return `<div><b>Option 1, active: built-in test wallet.</b> One tap, nothing to install. ${(S.bal.usdc >= 1 ? "" : "First time here? ")}Floor makes a throwaway wallet in this browser and tops it up with free test money. ${bal}</div><div style="margin-top:8px"><b>Option 2: use your own wallet.</b> <span class="mut">Phantom, Solflare or Backpack, set to devnet. You approve every transaction. In Phantom: Settings, Developer Settings, turn on Testnet Mode, then pick Solana Devnet. Floor sends 0.03 devnet SOL and 20 test USDC if you have none.</span><div id="extmsg" class="mut"></div>${btns}</div>`;
+  return `<div><b>Built-in test wallet.</b> One tap, nothing to install. ${(S.bal.usdc >= 1 ? "" : "First time here? ")}Floor makes a throwaway wallet in this browser and tops it up with free test money. Devnet only, no real money. ${bal}</div>`;
 }
 document.addEventListener("click", async (e) => {
   const t = e.target.closest && e.target.closest(".extc,#usebuiltin"); if (!t) return;
