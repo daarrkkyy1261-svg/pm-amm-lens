@@ -50,7 +50,7 @@ try {
   window.addEventListener("wallet-standard:register-wallet", (e) => { try { e.detail(api); } catch {} });
   window.dispatchEvent(new CustomEvent("wallet-standard:app-ready", { detail: api }));
 } catch {}
-const solWallets = () => stdFound.filter((w) => w.features && w.features["standard:connect"] && w.features["solana:signTransaction"] && (w.chains || []).some((c) => String(c).startsWith("solana:")));
+const solWallets = () => stdFound.filter((w) => w.features && w.features["standard:connect"] && w.features["solana:signTransaction"] && (w.chains || []).some((c) => String(c).startsWith("solana:")) && /^(phantom|solflare|backpack)/i.test(String(w.name)));
 const kp = EXT ? { publicKey: EXT } : burner();
 async function extAccount() {
   const name = localStorage.getItem(EXTNAME);
@@ -340,7 +340,7 @@ function walPanel() {
   if (EXT) return `<b>Your wallet: ${esc(localStorage.getItem(EXTNAME) || "connected")}</b> ${bal}<div class="mut">Every buy and claim asks your wallet to approve. Keep it on devnet. If it is short on devnet SOL or test USDC, Floor sends a small amount first.</div><button id="usebuiltin" class="ghost" type="button" style="width:auto;margin:6px 0 0">Switch back to the built-in test wallet</button>`;
   const ws = solWallets();
   const btns = ws.length ? ws.map((w, i) => `<button class="ghost extc" data-w="${i}" type="button" style="width:auto;margin:6px 6px 0 0">Connect ${esc(w.name)}</button>`).join("") : `<div class="mut">No Solana wallet detected in this browser. Install Phantom, Solflare or Backpack to use Option 2.</div>`;
-  return `<div><b>Option 1, active: built-in test wallet.</b> One tap, nothing to install. ${(S.bal.usdc >= 1 ? "" : "First time here? ")}Floor makes a throwaway wallet in this browser and tops it up with free test money. ${bal}</div><div style="margin-top:8px"><b>Option 2: use your own wallet.</b> <span class="mut">Phantom, Solflare or Backpack, set to devnet. You approve every transaction. Floor sends 0.03 devnet SOL and 20 test USDC if you have none.</span><div id="extmsg" class="mut"></div>${btns}</div>`;
+  return `<div><b>Option 1, active: built-in test wallet.</b> One tap, nothing to install. ${(S.bal.usdc >= 1 ? "" : "First time here? ")}Floor makes a throwaway wallet in this browser and tops it up with free test money. ${bal}</div><div style="margin-top:8px"><b>Option 2: use your own wallet.</b> <span class="mut">Phantom, Solflare or Backpack, set to devnet. You approve every transaction. In Phantom: Settings, Developer Settings, turn on Testnet Mode, then pick Solana Devnet. Floor sends 0.03 devnet SOL and 20 test USDC if you have none.</span><div id="extmsg" class="mut"></div>${btns}</div>`;
 }
 document.addEventListener("click", async (e) => {
   const t = e.target.closest && e.target.closest(".extc,#usebuiltin"); if (!t) return;
@@ -348,7 +348,7 @@ document.addEventListener("click", async (e) => {
   const m = $("#extmsg"); const w = solWallets()[+t.dataset.w];
   try {
     if (m) m.textContent = "Waiting for your wallet to approve the connection…";
-    const r = await w.features["standard:connect"].connect();
+    const r = await Promise.race([w.features["standard:connect"].connect(), new Promise((_, rj) => setTimeout(() => rj(new Error("no answer from the wallet. Open it and try again")), 45000))]);
     const a = (r.accounts || []).find((x) => (x.chains || []).some((c) => String(c).startsWith("solana:")) || true);
     if (!a) throw new Error("no account returned");
     localStorage.setItem(EXTKEY, new PublicKey(a.address).toBase58()); localStorage.setItem(EXTNAME, w.name); location.reload();
@@ -356,6 +356,7 @@ document.addEventListener("click", async (e) => {
 });
 function extError(e) {
   const m = String((e && e.message) || e);
+  if (/blockhash|simulation failed/i.test(m)) return "Your wallet checked this transaction on the wrong network. Floor runs on Solana devnet. In Phantom: Settings, Developer Settings, turn on Testnet Mode and pick Solana Devnet (other wallets: switch the network to devnet). Then try again, or switch back to the built-in test wallet.";
   if (/reject|denied|declin|cancel|user/i.test(m)) return "You declined the request in your wallet. Nothing was spent.";
   if (/insufficient|debit|AccountNotFound|0x1\b|fee/i.test(m)) return "Your wallet could not pay. It needs devnet SOL for fees and test USDC. Set the wallet to devnet, or switch back to the built-in test wallet.";
   return "Your wallet could not complete this (" + esc(m.slice(0, 100)) + "). Check the wallet is set to devnet, or switch back to the built-in test wallet.";
