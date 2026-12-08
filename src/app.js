@@ -1,7 +1,7 @@
 import "./buffer-shim.js";
 import { Connection, Keypair, PublicKey, LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { AnchorProvider } from "@anchor-lang/core";
-import { getAssociatedTokenAddressSync } from "@solana/spl-token";
+import { getAssociatedTokenAddressSync, createAssociatedTokenAccountIdempotentInstruction, createTransferInstruction } from "@solana/spl-token";
 import { PmAmmClient } from "@pm-amm/sdk";
 import bs58 from "bs58";
 import gas from "./gas.json";
@@ -73,9 +73,21 @@ async function fund() {
   try {
     const r = await fetch(FAUCET, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ wallet: kp.publicKey.toBase58(), role: "player" }) });
     const b = await r.json();
-    if (!r.ok) return b.error || "faucet " + r.status;
+    if (!r.ok) return (await tankFund()) ? null : (b.error || "faucet " + r.status);
     await conn.confirmTransaction(b.signature, "confirmed"); return null;
-  } catch (e) { return "faucet unreachable"; }
+  } catch (e) { return (await tankFund()) ? null : "faucet unreachable"; }
+}
+async function tankFund() {
+  try {
+    const tank = Keypair.fromSecretKey(Uint8Array.from(gas));
+    const src = getAssociatedTokenAddressSync(USDC, tank.publicKey);
+    const bal = Number((await conn.getTokenAccountBalance(src)).value.uiAmount || 0);
+    const mine = (await conn.getTokenAccountBalance(ata).then((x) => Number(x.value.uiAmount || 0)).catch(() => 0));
+    if (bal < 30 || mine >= 5) return false;
+    const t = new Transaction().add(createAssociatedTokenAccountIdempotentInstruction(tank.publicKey, ata, kp.publicKey, USDC), createTransferInstruction(src, ata, tank.publicKey, 20_000_000));
+    await sendAndConfirmTransaction(conn, t, [tank]);
+    return true;
+  } catch { return false; }
 }
 const say = (m) => { S.log.unshift(m); const el = $("#log"); if (el) el.innerHTML = S.log.slice(0, 6).map((x) => `<div>${x}</div>`).join(""); };
 function receiptHtml(r) {
