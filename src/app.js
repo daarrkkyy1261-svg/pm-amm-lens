@@ -83,7 +83,7 @@ const client = PmAmmClient.fromProvider(new AnchorProvider(conn, wallet, { commi
 const ata = getAssociatedTokenAddressSync(USDC, kp.publicKey);
 
 
-const S = { asset: null, groups: [], live: [], cur: null, mk: [], usd: 500, fi: -1, legs: [], busy: false, log: [], prices: {}, lastTx: [], bal: { sol: 0, usdc: 0 }, note: "" };
+const S = { asset: null, groups: [], live: [], cur: null, mk: [], usd: 100, fi: -1, legs: [], busy: false, log: [], prices: {}, lastTx: [], bal: { sol: 0, usdc: 0 }, note: "" };
 const ok = (n) => Number.isFinite(n);
 const money = (n, d = 2) => (ok(n) ? "$" + fmt(n, d) : "–");
 const px = (a, v) => (ok(v) ? "$" + fmt(v, v >= 1000 ? 0 : 2) : "–");
