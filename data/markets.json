@@ -1,5 +1,5 @@
 {
- "updated": 1796781551,
+ "updated": 1796826500,
  "markets": [
   {
    "id": 251900136721626,
@@ -8856,6 +8856,87 @@
     "sigmaToExpiry": 0.026482513816905,
     "fairProbability": 0.8435013808292811,
     "openBps": 8435,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 202970762938449,
+   "pda": "CWs7vyagVCuMTgnXBjNpD1upMZEyP5L1PSVWEUrEyfkE",
+   "asset": "SOL",
+   "comparator": ">",
+   "strike": 56.4,
+   "name": "SOL > $56.40 at 12-10 15:00 UTC?",
+   "endTs": 1796914800,
+   "createdAt": 1796826458,
+   "createTx": "PZ289Tio7yqUu7Puzj3Psi2kSvgu9299VHNzNTedr9uBUcpz95qrWsXuKhZ2DMEnGtdanLPiW9gC4ammZk8X5GN",
+   "status": "open",
+   "ladder": {
+    "asset": "SOL",
+    "expiry": 1796914800,
+    "index": 0,
+    "size": 9
+   },
+   "creation": {
+    "spot": 61.94,
+    "hourlyVol": 0.006323887078070157,
+    "horizonHours": 24.539444444444445,
+    "sigmaToExpiry": 0.03132683138941731,
+    "fairProbability": 0.9985363607617632,
+    "openBps": 9900,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 214470102561333,
+   "pda": "4PQ46unCyhJrRifkzhDTAN7o7fVEfeWqNKrvwdoGyZUG",
+   "asset": "SOL",
+   "comparator": ">",
+   "strike": 57.25,
+   "name": "SOL > $57.25 at 12-10 15:00 UTC?",
+   "endTs": 1796914800,
+   "createdAt": 1796826459,
+   "createTx": "4gy3BA9H28E9pB5pXCdivAujbPtXLK6NChqxgidHNjoscH4RJisoVMfwyhWorYyqE94QVtHQS6c4m6WuvrRbajmU",
+   "status": "open",
+   "ladder": {
+    "asset": "SOL",
+    "expiry": 1796914800,
+    "index": 1,
+    "size": 9
+   },
+   "creation": {
+    "spot": 61.94,
+    "hourlyVol": 0.006323887078070157,
+    "horizonHours": 24.539444444444445,
+    "sigmaToExpiry": 0.03132683138941731,
+    "fairProbability": 0.9937514760458711,
+    "openBps": 9900,
+    "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
+   }
+  },
+  {
+   "id": 78416701522998,
+   "pda": "2SwcnaK4JMb2jFhw7wDHVpW49CZGd9fWwgpt8KuXR1uL",
+   "asset": "SOL",
+   "comparator": ">",
+   "strike": 58.2,
+   "name": "SOL > $58.20 at 12-10 15:00 UTC?",
+   "endTs": 1796914800,
+   "createdAt": 1796826460,
+   "createTx": "4PrKHoiaZdf7f3stTfXC1uQaNpqsKBsfnfY1nzYZfCMRhYXBkqSvbxWRA4xARuBhdvUn6XQvtiUT8ZmcNYuadPiv",
+   "status": "open",
+   "ladder": {
+    "asset": "SOL",
+    "expiry": 1796914800,
+    "index": 2,
+    "size": 9
+   },
+   "creation": {
+    "spot": 61.94,
+    "hourlyVol": 0.006323887078070157,
+    "horizonHours": 24.539444444444445,
+    "sigmaToExpiry": 0.03132683138941731,
+    "fairProbability": 0.9757200770266115,
+    "openBps": 9757,
     "method": "P = Phi((ln(S/K) - sigma^2/2) / sigma), sigma = 1.4826*MAD of ~12d hourly returns"
    }
   }
