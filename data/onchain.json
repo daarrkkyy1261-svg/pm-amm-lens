@@ -1,16 +1,16 @@
 {
- "generated": "2026-12-03T18:38:38.887Z",
- "total": 5030,
- "resolved": 3544,
- "unresolvedPastExpiry": 658,
+ "generated": "2026-12-21T06:42:41.149Z",
+ "total": 34991,
+ "resolved": 31465,
+ "unresolvedPastExpiry": 2841,
  "byKind": {
-  "bot 5m rounds": {
-   "total": 380,
-   "resolved": 335
-  },
   "other": {
-   "total": 4650,
-   "resolved": 3209
+   "total": 34327,
+   "resolved": 30843
+  },
+  "bot 5m rounds": {
+   "total": 664,
+   "resolved": 622
   }
  },
  "calibration": [
@@ -28,9 +28,9 @@
   },
   {
    "bin": "40-60%",
-   "n": 3544,
-   "predicted": 0.5000000003885401,
-   "realisedYes": 0.4195823927765237
+   "n": 31465,
+   "predicted": 0.5000000003949716,
+   "realisedYes": 0.4259017956459558
   },
   {
    "bin": "60-80%",
